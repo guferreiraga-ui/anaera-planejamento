@@ -1,0 +1,1621 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Anaera — Informações & Planejamento de Growth</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --forest:#2D3822;
+    --sage:#B0BDB9;
+    --cream:#E5DDD0;
+    --paper:#F6F3EE;
+    --gray1:#CBCACC;
+    --gray2:#A6A8AC;
+    --coral:#E1353D;
+    --gold:#b08a3e;
+    --ink:#20261a;
+  }
+  *{box-sizing:border-box;}
+  body{ margin:0; background:#ddcda3; font-family:'Poppins',"Segoe UI",Arial,sans-serif; color:var(--ink); font-weight:400; font-size:15px; }
+
+  /* ===== TAB BAR ===== */
+  .tabbar{ display:flex; position:sticky; top:0; z-index:10; background:var(--ink); }
+  .tab-btn{ flex:1; padding:16px 8px; background:transparent; border:none; color:#a8ad9e; font-size:10.5px; letter-spacing:0.8px; text-transform:uppercase; cursor:pointer; border-bottom:2px solid transparent; font-family:'Poppins',sans-serif; font-weight:500; }
+  .tab-btn:hover{ background:rgba(255,255,255,0.06); }
+  .tab-btn.active{ color:#fff; border-bottom-color:var(--coral); }
+  .tab-content{ display:none; padding:36px 20px 80px; }
+  .tab-content.active{ display:block; }
+
+  .slide{ max-width:1000px; margin:0 auto 22px; background:#fff; box-shadow:0 16px 40px rgba(0,0,0,0.10); position:relative; overflow:hidden; page-break-inside:avoid; }
+  .slide-pad{ padding:54px 56px; }
+
+  /* ===== SLIDE HEADER ===== */
+  .head{ display:flex; justify-content:space-between; align-items:baseline; margin-bottom:32px; border-bottom:1px solid var(--gray1); padding-bottom:14px; }
+  .head .lbl{ font-size:11.5px; letter-spacing:2.5px; text-transform:uppercase; color:var(--forest); font-weight:700; }
+  .head .num{ font-size:11px; color:var(--gray2); }
+  h2.stitle{ font-size:34px; font-weight:700; color:var(--ink); margin:0 0 34px; letter-spacing:-0.3px; }
+  h3.ssub{ font-size:15px; font-weight:700; text-transform:uppercase; letter-spacing:0.5px; color:var(--forest); margin:34px 0 16px; }
+
+  /* ===== HERO / SPLIT ===== */
+  .hero{ display:grid; grid-template-columns:1fr 1fr; min-height:420px; }
+  .hero .imgcol{ background:var(--forest); display:flex; align-items:center; justify-content:center; }
+  .hero .imgcol img{ width:52%; filter:brightness(0) invert(1); }
+
+  /* ===== SILHOUETTE / MOOD IMAGE ===== */
+  .silhouette-wrap{ position:relative; overflow:hidden; min-height:100%; }
+  .silhouette-wrap img{ width:100%; height:100%; object-fit:cover; display:block; }
+
+  /* ===== MINI BAR CHART (sazonalidade) ===== */
+  .barchart{ display:flex; align-items:flex-end; gap:6px; height:130px; margin:26px 0 8px; border-bottom:1px solid var(--ink); padding-bottom:2px; }
+  .barchart .bc-col{ flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; height:100%; }
+  .barchart .bc-bar{ width:70%; background:var(--sage); }
+  .barchart .bc-bar.peak{ background:var(--coral); }
+  .barchart .bc-lbl{ margin-top:8px; font-size:9px; letter-spacing:0.5px; text-transform:uppercase; color:var(--gray2); }
+
+  /* ===== GOAL-LINE BAR CHART (comparações antes/depois) ===== */
+  .bars-wrap{ position:relative; display:flex; align-items:flex-end; gap:40px; padding:0 30px; border-bottom:1px solid var(--ink); }
+  .bars-wrap .goal-line{ position:absolute; left:0; right:0; border-top:2px dashed var(--coral); }
+  .bars-wrap .goal-label{ position:absolute; right:0; top:-18px; font-size:10px; color:var(--coral); font-weight:700; }
+  .bars-wrap .bar-col{ flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; height:100%; }
+  .bars-wrap .bar-value{ font-size:12px; font-weight:700; color:var(--forest); margin-bottom:6px; }
+  .bars-wrap .bar{ width:55%; background:var(--sage); }
+  .bars-wrap .bar.best{ background:var(--forest); }
+  .bars-wrap .bar-label{ margin-top:10px; font-size:11px; text-align:center; color:#3d3d34; }
+  .hero .textcol{ display:flex; align-items:center; padding:56px; }
+  .hero .card{ background:#fff; padding:40px 36px; box-shadow:0 12px 30px rgba(0,0,0,0.10); }
+  .hero .kicker{ font-size:11px; letter-spacing:3px; text-transform:uppercase; color:var(--coral); font-weight:700; margin-bottom:14px; }
+  .hero h1{ font-size:48px; font-weight:800; margin:0 0 16px; color:var(--ink); line-height:1.08; letter-spacing:-0.5px; }
+  .hero p{ font-size:15.5px; line-height:1.6; color:#33332c; margin:0; font-weight:400; }
+
+  /* ===== FEATURE GRID ===== */
+  .feat-grid{ display:grid; gap:30px 26px; }
+  .feat-grid.c4{ grid-template-columns:repeat(4,1fr); }
+  .feat-grid.c3{ grid-template-columns:repeat(3,1fr); }
+  .feat-grid.c2{ grid-template-columns:repeat(2,1fr); }
+  .feat{ position:relative; padding-left:16px; }
+  .feat::before{ content:""; position:absolute; left:0; top:6px; width:5px; height:5px; background:var(--coral); }
+  .feat .ft{ font-size:14px; font-weight:700; letter-spacing:0.2px; text-transform:uppercase; color:var(--ink); margin-bottom:8px; line-height:1.35; }
+  .feat .fd{ font-size:14px; color:#2a2a22; line-height:1.6; font-weight:400; }
+
+  /* ===== PROCESS TIMELINE ===== */
+  .process-grid{ display:grid; gap:0; margin-top:8px; }
+  .process-grid.c3{ grid-template-columns:repeat(3,1fr); }
+  .process-grid.c4{ grid-template-columns:repeat(4,1fr); }
+  .proc{ padding:20px 24px 4px 16px; position:relative; }
+  .proc::after{ content:""; position:absolute; top:9px; left:16px; right:0; height:1px; background:repeating-linear-gradient(90deg, var(--gray1) 0 4px, transparent 4px 8px); }
+  .process-grid.c3 .proc:nth-child(3n)::after,
+  .process-grid.c4 .proc:nth-child(4n)::after{ display:none; }
+  .proc .dot{ position:absolute; top:5px; left:8px; width:9px; height:9px; border-radius:50%; background:var(--coral); }
+  .proc .pn{ font-size:11.5px; color:var(--coral); font-weight:700; letter-spacing:0.5px; margin-bottom:8px; }
+  .proc .pt{ font-size:15px; font-weight:700; color:var(--ink); margin:0 0 8px; }
+  .proc .pd, .proc ul{ font-size:13px; color:#2a2a22; line-height:1.55; font-weight:400; margin:0; padding-left:14px; }
+  .proc ul li{ margin-bottom:4px; }
+  .flow-caption{ font-size:12.5px; color:var(--gold); margin:26px 0 4px; font-weight:700; letter-spacing:0.3px; }
+
+  /* ===== MINIMAL TABLE ===== */
+  table.mtable{ width:100%; border-collapse:collapse; font-size:14px; }
+  .mtable th{ text-align:left; padding:12px 14px; font-size:11px; letter-spacing:1.3px; text-transform:uppercase; color:#5a5a4d; font-weight:700; border-bottom:2px solid var(--ink); }
+  .mtable td{ padding:13px 14px; border-bottom:1px solid var(--gray1); font-weight:400; vertical-align:top; color:#2a2a22; }
+  .mtable td.strong{ font-weight:600; color:var(--forest); }
+  .mtable tr:last-child td{ font-weight:600; color:var(--forest); border-top:1px solid var(--ink); }
+
+  /* ===== STAT ROW (KPIs) ===== */
+  .stat-row{ display:grid; border-top:1px solid var(--ink); border-bottom:1px solid var(--ink); }
+  .stat-row.c4{ grid-template-columns:repeat(4,1fr); }
+  .stat{ padding:28px 20px; text-align:center; border-left:1px solid var(--gray1); }
+  .stat:first-child{ border-left:none; }
+  .stat .slabel{ font-size:10.5px; letter-spacing:1.8px; text-transform:uppercase; color:#5a5a4d; font-weight:600; margin-bottom:12px; }
+  .stat .sval{ font-size:32px; font-weight:800; color:var(--ink); }
+  .stat.accent .sval{ color:var(--coral); }
+
+  /* ===== SCENARIO COMPARISON ===== */
+  .scen-row{ display:grid; grid-template-columns:repeat(3,1fr); border:1px solid var(--gray1); }
+  .scen{ padding:32px 24px; text-align:center; border-left:1px solid var(--gray1); }
+  .scen:first-child{ border-left:none; }
+  .scen .stag{ font-size:11px; letter-spacing:2px; text-transform:uppercase; color:#5a5a4d; font-weight:600; margin-bottom:16px; }
+  .scen .sval2{ font-size:30px; font-weight:800; color:var(--ink); margin-bottom:8px; }
+  .scen .sdiff{ font-size:11px; color:#4a4a42; }
+  .scen.best{ background:var(--forest); }
+  .scen.best .stag{ color:var(--sage); }
+  .scen.best .sval2{ color:#fff; }
+  .scen.best .sdiff{ color:#a9cf8b; }
+
+  /* ===== ECOSYSTEM DIAGRAM ===== */
+  .eco-wrap{ display:flex; align-items:center; gap:16px; padding:34px; background:var(--paper); border:1px solid var(--gray1); }
+  .eco-levers{ display:grid; grid-template-columns:repeat(3,90px); gap:10px; }
+  .eco-box{ border:1px solid var(--forest); padding:12px 8px; text-align:center; font-size:9.5px; text-transform:uppercase; letter-spacing:0.3px; font-weight:600; background:#d7e0cf; color:var(--forest); }
+  .eco-box.out{ border-color:var(--coral); color:var(--coral); text-decoration:line-through; background:#f6d2d2; opacity:0.7; }
+  .eco-box.new{ border-color:var(--coral); color:#fff; background:var(--coral); }
+  .eco-arrow{ font-size:20px; color:var(--ink); flex-shrink:0; }
+  .eco-conv{ border:2px solid var(--ink); padding:28px 18px; text-align:center; font-size:10.5px; font-weight:600; text-transform:uppercase; min-width:110px; }
+  .eco-crm{ border:1px solid var(--forest); padding:12px 10px; text-align:center; font-size:9px; font-weight:600; text-transform:uppercase; max-width:90px; background:#d7e0cf; color:var(--forest); }
+  .eco-crm.new{ border-color:var(--coral); color:#fff; background:var(--coral); }
+
+  /* ===== PROGRESS DONUT ===== */
+  .progress-row{ display:flex; align-items:center; gap:40px; margin-top:30px; }
+  .progress-donut{ width:130px; height:130px; border-radius:50%; position:relative; flex-shrink:0; background:conic-gradient(var(--forest) 0% var(--pct,12.48%), var(--gray1) var(--pct,12.48%) 100%); }
+  .progress-donut::after{ content:""; position:absolute; top:14px;left:14px;width:102px;height:102px;border-radius:50%;background:#fff; }
+  .progress-center{ position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+  .progress-center .pbig{ font-size:26px; font-weight:800; color:var(--ink); }
+  .progress-center .psmall{ font-size:9.5px; letter-spacing:0.5px; text-transform:uppercase; color:#5a5a4d; font-weight:600; }
+
+  /* ===== BADGES ===== */
+  .tag-pill{ display:inline-block; padding:3px 10px; font-size:9px; letter-spacing:0.5px; text-transform:uppercase; font-weight:700; border:1px solid; }
+  .tag-pill.priority{ border-color:var(--coral); color:var(--coral); }
+  .tag-pill.necessary{ border-color:var(--gold); color:var(--gold); }
+  .tag-pill.foundation{ border-color:var(--gray2); color:var(--gray2); }
+  .tag-pill.stopped{ border-color:#4a4a42; color:#4a4a42; text-decoration:line-through; }
+
+  /* ===== BRAND ECOSYSTEM CIRCLE ===== */
+  .brand-circle-wrap{ display:grid; grid-template-columns:1fr 220px 1fr; grid-template-rows:auto auto; align-items:center; gap:10px 20px; margin:8px 0 30px; }
+  .bc-center{ grid-row:1/3; grid-column:2; display:flex; justify-content:center; }
+  .bc-quad{ font-size:11px; font-weight:400; }
+  .bc-quad h4{ margin:0 0 8px; font-size:10px; text-transform:uppercase; letter-spacing:1px; color:var(--forest); font-weight:600; }
+  .bc-quad ul{ margin:0; padding-left:14px; }
+  .bc-quad ul li{ margin-bottom:3px; }
+  .bc-tl{ grid-column:1; grid-row:1; text-align:right; }
+  .bc-bl{ grid-column:1; grid-row:2; text-align:right; }
+  .bc-tr{ grid-column:3; grid-row:1; }
+  .bc-br{ grid-column:3; grid-row:2; }
+
+  .quote2{ font-style:italic; font-size:16px; color:#2a2a22; border-left:3px solid var(--coral); padding:6px 0 6px 22px; margin:26px 0 0; line-height:1.6; font-weight:500; }
+
+  /* ===== INSIGHT LIST ===== */
+  .ilist{ margin-top:6px; }
+  .ilist .irow{ display:grid; grid-template-columns:44px 1fr; gap:20px; padding:18px 0; border-top:1px solid var(--gray1); }
+  .ilist .irow:last-child{ border-bottom:1px solid var(--gray1); }
+  .irow .inum{ font-size:18px; font-weight:700; color:var(--coral); }
+  .irow .itxt{ font-size:15px; line-height:1.65; font-weight:400; color:#2a2a22; }
+  .irow .itxt b{ color:var(--forest); font-weight:600; }
+
+  .callout2{ background:var(--forest); color:#fff; padding:28px 32px; font-size:16.5px; line-height:1.5; margin-bottom:30px; font-weight:400; }
+  .callout2 b{ color:var(--sage); }
+
+  /* ===== PRODUCT GRID ===== */
+  .pgrid{ display:grid; grid-template-columns:repeat(4,1fr); gap:20px; }
+  .pcard{ border:1px solid var(--gray1); }
+  .pcard img{ width:100%; height:150px; object-fit:cover; display:block; border-bottom:1px solid var(--gray1); }
+  .pcard .pinfo{ padding:14px 12px; text-align:center; }
+  .pcard .pn2{ font-size:10.5px; font-weight:600; letter-spacing:0.5px; text-transform:uppercase; color:var(--forest); margin-bottom:4px; }
+  .pcard .pp{ font-size:12px; color:#4a4a42; }
+
+  footer.slidefoot{ text-align:center; font-size:10px; color:#4a4a42; padding:24px 0 4px; }
+
+  /* ===== RISK MATRIX ===== */
+  .risk-wrap{ display:flex; gap:40px; align-items:flex-start; margin-top:10px; }
+  .risk-matrix-box{ position:relative; width:340px; height:280px; flex-shrink:0; margin-left:30px; }
+  .risk-matrix{ position:relative; width:100%; height:100%; background:linear-gradient(135deg, #d9e8cc 0%, #f2e0a8 55%, #f6c6c2 100%); border:1px solid var(--ink); }
+  .risk-dot{ position:absolute; width:32px; height:32px; border-radius:50%; background:var(--forest); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:13px; transform:translate(-50%,50%); border:2px solid #fff; box-shadow:0 4px 10px rgba(0,0,0,0.25); }
+  .risk-axis-x{ position:absolute; bottom:-24px; left:0; right:0; text-align:center; font-size:9.5px; letter-spacing:1px; text-transform:uppercase; color:var(--gray2); }
+  .risk-axis-y{ position:absolute; top:50%; left:-28px; transform:translateY(-50%) rotate(-90deg); font-size:9.5px; letter-spacing:1px; text-transform:uppercase; color:var(--gray2); }
+  .risk-legend{ flex:1; }
+  .risk-item{ display:flex; gap:12px; margin-bottom:16px; }
+  .risk-num{ width:24px; height:24px; border-radius:50%; background:var(--forest); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:11px; flex-shrink:0; }
+  .risk-item .rt{ font-size:14px; font-weight:700; color:var(--ink); margin-bottom:3px; }
+  .risk-item .rd{ font-size:13px; color:#2a2a22; line-height:1.55; }
+
+  /* ===== OPPORTUNITY BAR CHART ===== */
+  .hbar-row{ display:flex; align-items:center; gap:14px; margin-bottom:14px; }
+  .hbar-label{ width:220px; font-size:13.5px; font-weight:700; color:var(--ink); text-align:right; flex-shrink:0; }
+  .hbar-track{ flex:1; background:#f1ede4; height:22px; position:relative; }
+  .hbar-fill{ height:100%; background:var(--forest); display:flex; align-items:center; justify-content:flex-end; padding-right:8px; }
+  .hbar-fill .hbar-val{ color:#fff; font-size:10.5px; font-weight:700; white-space:nowrap; }
+  .hbar-fill.best{ background:var(--coral); }
+
+  /* ===== ICE HEATMAP ===== */
+  table.heatmap{ width:100%; border-collapse:collapse; font-size:14px; }
+  .heatmap th{ text-align:left; padding:10px 12px; font-size:9.5px; letter-spacing:1.3px; text-transform:uppercase; color:var(--gray2); font-weight:600; border-bottom:2px solid var(--ink); }
+  .heatmap th.center, .heatmap td.center{ text-align:center; }
+  .heatmap td{ padding:12px; border-bottom:1px solid #fff; font-weight:600; text-align:center; }
+  .heatmap td.lever{ text-align:left; font-weight:600; color:var(--forest); background:none !important; color:var(--forest) !important; }
+  .heat-15{ background:#C0C3BD; color:#2a2a24; }
+  .heat-20{ background:#ABAFA7; color:#2a2a24; }
+  .heat-25{ background:#969C91; color:#20261a; }
+  .heat-35{ background:#6C7464; color:#fff; }
+  .heat-40{ background:#576050; color:#fff; }
+  .heat-45{ background:#424C38; color:#fff; }
+  .heat-50{ background:#2D3822; color:#fff; }
+
+  /* ===== TEAM/PARTNER CARDS ===== */
+  .team-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:20px; }
+  .team-card{ position:relative; overflow:hidden; aspect-ratio:3/4; }
+  .team-card img{ width:100%; height:100%; object-fit:cover; display:block; }
+  .team-card .overlay{ position:absolute; left:0; right:0; bottom:0; padding:16px 14px; background:linear-gradient(180deg, transparent, rgba(32,38,26,0.88) 70%); }
+  .team-card .tname{ color:#fff; font-size:12px; font-weight:600; letter-spacing:0.3px; margin-bottom:3px; }
+  .team-card .thandle{ color:var(--cream); font-size:10.5px; }
+  .team-card .thandle a{ color:var(--cream); text-decoration:none; border-bottom:1px solid rgba(255,255,255,0.4); }
+  .team-card .trole{ color:var(--sage); font-size:8.5px; letter-spacing:1.5px; text-transform:uppercase; margin-bottom:6px; }
+
+  /* ============================================================ */
+  /* ===== TAB "PLANEJAMENTO DE MARCA" — sistema editorial ===== */
+  /* ============================================================ */
+  .bm-slide{ background:var(--cream); }
+  .bm-serif{ font-family:'Playfair Display', Georgia, serif; }
+  .bm-kicker{ font-family:'Poppins',sans-serif; font-size:10px; letter-spacing:3px; text-transform:uppercase; color:var(--gray2); font-weight:600; margin-bottom:18px; }
+  .bm-pad{ padding:70px 64px; }
+
+  /* Cover */
+  .bm-cover{ text-align:center; padding:120px 60px; }
+  .bm-cover img{ height:70px; margin:30px auto; filter:brightness(0) saturate(100%) invert(17%) sepia(15%) saturate(1200%) hue-rotate(50deg) brightness(90%); }
+  .bm-cover .bm-tagline{ font-family:'Playfair Display',serif; font-size:26px; font-style:italic; color:var(--forest); margin-top:20px; }
+  .bm-wave{ width:60px; margin:24px auto; opacity:0.5; }
+
+  /* Quote / intro page */
+  .bm-quote-page{ padding:100px 70px; }
+  .bm-quote-page .bm-q1{ font-family:'Playfair Display',serif; font-size:34px; font-weight:600; color:var(--ink); line-height:1.3; margin:0 0 8px; }
+  .bm-quote-page .bm-q2{ font-family:'Playfair Display',serif; font-size:26px; font-style:italic; color:var(--sage); line-height:1.3; }
+  .bm-quote-page p.bm-body{ font-family:'Poppins',sans-serif; font-size:14px; color:#4a4a42; line-height:1.7; margin-top:30px; max-width:520px; font-weight:400; }
+
+  /* Index */
+  .bm-index h2{ font-family:'Playfair Display',serif; font-size:38px; font-weight:600; color:var(--ink); line-height:1.2; margin:0 0 40px; }
+  .bm-index-row{ display:flex; align-items:baseline; gap:24px; padding:20px 0; border-bottom:1px solid var(--gray1); }
+  .bm-index-row .bm-num{ font-family:'Playfair Display',serif; font-size:26px; color:var(--gray2); width:50px; }
+  .bm-index-row .bm-it{ font-weight:700; font-family:'Poppins',sans-serif; font-size:14px; color:var(--ink); }
+  .bm-index-row .bm-id{ font-family:'Poppins',sans-serif; font-size:13px; color:#4a4a42; }
+
+  /* Chapter divider */
+  .bm-divider{ background:var(--forest); color:var(--cream); min-height:560px; position:relative; padding:56px; display:flex; flex-direction:column; justify-content:flex-end; overflow:hidden; }
+  .bm-divider.has-img{ background-size:cover; background-position:center; }
+  .bm-divider.has-img::before{ content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(32,38,26,0.35), rgba(32,38,26,0.85)); }
+  .bm-divider .bm-dlogo{ position:relative; z-index:1; text-align:right; height:20px; filter:brightness(0) invert(1); opacity:0.9; margin-bottom:auto; }
+  .bm-divider .bm-dnum{ position:relative; z-index:1; font-family:'Playfair Display',serif; font-size:90px; color:rgba(229,221,208,0.35); line-height:1; margin-bottom:-10px; }
+  .bm-divider .bm-dtitle{ position:relative; z-index:1; font-family:'Playfair Display',serif; font-size:44px; font-weight:700; margin:0 0 20px; }
+  .bm-divider .bm-ddesc{ position:relative; z-index:1; font-family:'Poppins',sans-serif; font-size:13.5px; color:#c9d0bd; max-width:420px; line-height:1.6; }
+  .bm-divider .bm-dbar{ position:relative; z-index:1; display:flex; gap:6px; margin-top:20px; }
+  .bm-divider .bm-dbar span{ flex:1; height:2px; background:rgba(229,221,208,0.3); }
+  .bm-divider .bm-dbar span.on{ background:var(--cream); }
+
+  /* Content headers within chapters */
+  .bm-eyebrow{ display:flex; justify-content:space-between; font-family:'Poppins',sans-serif; font-size:10.5px; letter-spacing:1.5px; text-transform:uppercase; color:var(--gray2); border-bottom:1px solid var(--gray1); padding-bottom:14px; margin-bottom:30px; }
+  .bm-h2{ font-family:'Playfair Display',serif; font-size:30px; font-weight:600; color:var(--ink); line-height:1.25; margin:0 0 16px; max-width:640px; }
+  .bm-lead{ font-family:'Poppins',sans-serif; font-size:13.5px; color:#4a4a42; max-width:560px; line-height:1.6; margin-bottom:34px; }
+
+  /* Tables (serif-flavored) */
+  table.bm-table{ width:100%; border-collapse:collapse; }
+  .bm-table th{ text-align:left; font-family:'Poppins',sans-serif; font-size:10px; letter-spacing:1px; text-transform:uppercase; color:var(--gray2); font-weight:600; padding:10px 16px; border-bottom:1px solid var(--ink); }
+  .bm-table td{ padding:16px; border-bottom:1px solid var(--gray1); vertical-align:top; font-family:'Poppins',sans-serif; font-size:13px; color:#4a4a42; }
+  .bm-table td.bm-strong{ font-family:'Playfair Display',serif; font-weight:700; font-size:15px; color:var(--ink); }
+  .bm-table td.bm-tag{ font-family:'Poppins',sans-serif; font-size:10px; letter-spacing:0.5px; text-transform:uppercase; color:var(--gray2); }
+
+  /* Paradox / emphasis quote slide */
+  .bm-paradox{ background:#dde1d5; padding:100px 70px; }
+  .bm-paradox .bm-h1{ font-family:'Playfair Display',serif; font-size:34px; font-weight:600; color:var(--ink); line-height:1.3; max-width:640px; }
+  .bm-paradox .bm-h1 em{ color:var(--coral); font-style:italic; }
+  .bm-paradox p{ font-family:'Poppins',sans-serif; font-size:13.5px; color:#4a4a42; max-width:480px; margin-top:24px; border-top:1px solid var(--gray2); padding-top:20px; }
+
+  /* Split image + content */
+  .bm-split{ display:grid; grid-template-columns:42% 58%; min-height:520px; }
+  .bm-split img{ width:100%; height:100%; object-fit:cover; display:block; }
+  .bm-split .bm-splitbody{ padding:70px 60px; display:flex; flex-direction:column; justify-content:center; }
+
+  /* Definition list (context table like ELA CONTEXTO) */
+  .bm-deflist .bm-drow{ display:grid; grid-template-columns:130px 1fr; gap:20px; padding:16px 0; border-top:1px solid var(--gray1); }
+  .bm-deflist .bm-dk{ font-family:'Poppins',sans-serif; font-size:10px; letter-spacing:1px; text-transform:uppercase; color:var(--gray2); padding-top:2px; }
+  .bm-deflist .bm-dv{ font-family:'Poppins',sans-serif; font-size:13px; color:#4a4a42; line-height:1.55; }
+  .bm-deflist .bm-dv b{ color:var(--ink); }
+
+  /* Three-col emotional map */
+  .bm-3col{ display:grid; grid-template-columns:repeat(3,1fr); gap:36px; }
+  .bm-3col h4{ font-family:'Poppins',sans-serif; font-size:10.5px; letter-spacing:1px; text-transform:uppercase; color:var(--coral); font-weight:700; border-bottom:1px solid var(--gray1); padding-bottom:10px; margin:0 0 14px; }
+  .bm-3col p{ font-family:'Poppins',sans-serif; font-size:12.5px; color:#4a4a42; line-height:1.7; margin:0 0 12px; }
+
+  /* Profile cards (perfis) */
+  .bm-profcards{ display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-bottom:26px; }
+  .bm-profcard{ background:#faf8f3; border:1px solid var(--gray1); padding:26px 24px; }
+  .bm-profcard .bm-pnum{ font-family:'Playfair Display',serif; font-size:22px; color:var(--gray2); margin-bottom:10px; }
+  .bm-profcard h5{ font-family:'Poppins',sans-serif; font-size:13.5px; font-weight:700; color:var(--ink); margin:0 0 8px; }
+  .bm-profcard p{ font-family:'Poppins',sans-serif; font-size:12px; color:#4a4a42; line-height:1.6; margin:0; }
+  .bm-creed{ background:#dde1d5; padding:22px 26px; font-family:'Playfair Display',serif; font-style:italic; font-size:16px; color:var(--ink); line-height:1.5; }
+
+  /* Color map */
+  .bm-colorrow{ display:flex; align-items:center; gap:14px; margin-bottom:16px; }
+  .bm-colorswatch{ width:32px; height:32px; border-radius:50%; flex-shrink:0; }
+  .bm-colorrow .bm-cname{ font-family:'Poppins',sans-serif; font-size:13px; font-weight:600; color:var(--ink); }
+  .bm-colorrow .bm-cval{ font-family:'Poppins',sans-serif; font-size:11.5px; color:#4a4a42; }
+  .bm-swatchbig{ height:70px; display:flex; align-items:flex-end; padding:10px 14px; font-family:'Poppins',sans-serif; font-size:9.5px; letter-spacing:1px; text-transform:uppercase; }
+
+  /* Venn */
+  .bm-venn-wrap{ display:flex; justify-content:center; margin:20px 0 30px; }
+
+  /* Mood grid */
+  .bm-moodgrid{ display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+  .bm-moodgrid > div{ aspect-ratio:4/5; overflow:hidden; }
+  .bm-moodgrid img{ width:100%; height:100%; object-fit:cover; display:block; }
+  .bm-moodgrid .bm-quotecell{ background:var(--forest); display:flex; align-items:center; justify-content:center; padding:20px; }
+  .bm-moodgrid .bm-quotecell p{ font-family:'Playfair Display',serif; font-style:italic; color:var(--cream); font-size:15px; text-align:center; line-height:1.4; margin:0; }
+
+  /* Formula stat blocks */
+  .bm-formrow{ display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-bottom:36px; }
+  .bm-formstat{ background:#faf8f3; border:1px solid var(--gray1); padding:24px 18px; text-align:center; }
+  .bm-formstat .bm-fv{ font-family:'Playfair Display',serif; font-size:30px; font-weight:700; color:var(--ink); }
+  .bm-formstat .bm-fl{ font-family:'Poppins',sans-serif; font-size:9.5px; letter-spacing:1px; text-transform:uppercase; color:var(--gray2); margin-top:8px; }
+
+  /* Ativos grid */
+  .bm-ativos{ display:grid; grid-template-columns:1fr 1fr; gap:0 40px; }
+  .bm-ativo{ padding:14px 0; border-top:1px solid var(--gray1); }
+  .bm-ativo b{ font-family:'Poppins',sans-serif; font-size:13px; color:var(--ink); font-weight:700; }
+  .bm-ativo span{ display:block; font-family:'Poppins',sans-serif; font-size:11.5px; color:#4a4a42; margin-top:3px; }
+
+  /* Testimonial */
+  .bm-testi{ margin-bottom:22px; padding-bottom:18px; border-bottom:1px solid var(--gray1); }
+  .bm-testi .bm-tlabel{ font-family:'Poppins',sans-serif; font-size:10px; letter-spacing:1px; text-transform:uppercase; color:var(--coral); font-weight:700; margin-bottom:8px; }
+  .bm-testi p{ font-family:'Playfair Display',serif; font-style:italic; font-size:16px; color:var(--ink); line-height:1.5; margin:0; }
+
+  /* Instagram + quote mockups */
+  .bm-mockrow{ display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+  .bm-quotecard-mock{ background:var(--cream); border:1px solid var(--ink); display:flex; align-items:center; justify-content:center; padding:50px 30px; text-align:center; min-height:280px; }
+  .bm-quotecard-mock p{ font-family:'Playfair Display',serif; font-style:italic; font-size:20px; color:var(--ink); line-height:1.4; }
+  .bm-quotecard-mock .bm-mocklogo{ display:block; margin-top:24px; font-family:'Playfair Display',serif; font-weight:700; letter-spacing:2px; color:var(--forest); }
+  .bm-ig-mock{ background:#fff; border:1px solid var(--ink); border-radius:16px; padding:16px; min-height:280px; }
+  .bm-ig-mock .bm-ighead{ display:flex; align-items:center; gap:10px; margin-bottom:10px; }
+  .bm-ig-mock .bm-igavatar{ width:34px; height:34px; border-radius:50%; background:var(--forest); }
+  .bm-ig-mock .bm-igname{ font-family:'Poppins',sans-serif; font-size:12px; font-weight:700; color:var(--ink); }
+  .bm-ig-mock .bm-igbio{ font-family:'Poppins',sans-serif; font-size:10.5px; color:#4a4a42; line-height:1.5; margin-bottom:10px; }
+  .bm-ig-mock .bm-iggrid{ display:grid; grid-template-columns:repeat(3,1fr); gap:3px; }
+  .bm-ig-mock .bm-iggrid img{ width:100%; aspect-ratio:1; object-fit:cover; display:block; }
+
+  /* Closing */
+  .bm-closing{ background:var(--forest); color:var(--cream); text-align:center; padding:130px 60px; }
+  .bm-closing .bm-serif{ font-size:36px; font-weight:600; margin:20px 0; }
+  .bm-closing .bm-pillars{ font-family:'Poppins',sans-serif; font-size:11px; letter-spacing:2px; text-transform:uppercase; color:var(--sage); margin-top:20px; }
+
+  @media print{
+    body{ background:#fff; }
+    .tabbar{ display:none; }
+    .tab-content{ display:block !important; padding:0; }
+    .slide{ box-shadow:none; margin-bottom:0; page-break-after:always; }
+    @page{ size:A4 landscape; margin:10mm; }
+  }
+</style>
+</head>
+<body>
+
+<div class="tabbar">
+  <button class="tab-btn active" id="btn-marca" onclick="showTab('marca')">Planejamento de Marca</button>
+  <button class="tab-btn" id="btn-info" onclick="showTab('info')">Informações Anaera</button>
+  <button class="tab-btn" id="btn-engrenagem" onclick="showTab('engrenagem')">Engrenagem de Crescimento</button>
+  <button class="tab-btn" id="btn-modelagem" onclick="showTab('modelagem')">Modelagem &amp; Projeção</button>
+  <button class="tab-btn" id="btn-oportunidades" onclick="showTab('oportunidades')">Oportunidades e Crescimento</button>
+  <button class="tab-btn" id="btn-growth" onclick="showTab('growth')">Planejamento de Growth</button>
+</div>
+
+<!-- ============ TAB 0 — PLANEJAMENTO DE MARCA ============ -->
+<div class="tab-content active" id="tab-marca">
+
+  <!-- COVER -->
+  <div class="slide bm-slide bm-cover">
+    <div class="bm-kicker">Planejamento de Marca</div>
+    <img src="Logo/logo-anaera.png" alt="Anaera">
+    <div class="bm-tagline">Cuidado que não pesa.</div>
+    <svg class="bm-wave" viewBox="0 0 60 12"><path d="M0 6 Q10 0 20 6 T40 6 T60 6" fill="none" stroke="var(--sage)" stroke-width="1.5"/></svg>
+    <p style="font-family:'Poppins',sans-serif;font-size:10px;letter-spacing:1px;color:var(--gray2);margin-top:40px;">ANAERA — DOCUMENTAÇÃO DE MARCA · JUNHO 2026</p>
+  </div>
+
+  <!-- PONTO DE PARTIDA -->
+  <div class="slide bm-slide bm-quote-page">
+    <div class="bm-kicker">O Ponto de Partida</div>
+    <div class="bm-q1">"Existe um peso que a gente carrega sem perceber.</div>
+    <div class="bm-q2">Não é só o peso do produto no fio."</div>
+    <p class="bm-body">Este é o registro completo da construção da marca Anaera — do diagnóstico à identidade, da comunicação à comunidade. Cada seção nasce da anterior. Cada decisão tem uma razão. Ao final, a marca faz sentido de dentro para fora.</p>
+  </div>
+
+  <!-- ÍNDICE -->
+  <div class="slide bm-slide bm-pad bm-index">
+    <div class="bm-kicker">O Documento · Índice</div>
+    <h2>Seis capítulos,<br>uma visão coerente.</h2>
+    <div class="bm-index-row"><div class="bm-num">01</div><div><div class="bm-it">O Peso que Ninguém Nomeou</div><div class="bm-id">O problema que o mercado capilar construiu</div></div></div>
+    <div class="bm-index-row"><div class="bm-num">02</div><div><div class="bm-it">Ela</div><div class="bm-id">A mulher que a Anaera existe para servir</div></div></div>
+    <div class="bm-index-row"><div class="bm-num">03</div><div><div class="bm-it">O Território Já Ocupado</div><div class="bm-id">O que cada concorrente deixou de lado</div></div></div>
+    <div class="bm-index-row"><div class="bm-num">04</div><div><div class="bm-it">O Oceano Azul</div><div class="bm-id">O território de leveza que ninguém ocupou</div></div></div>
+    <div class="bm-index-row"><div class="bm-num">05</div><div><div class="bm-it">Não é Aposta. É Fato.</div><div class="bm-id">A formulação, os produtos, as primeiras clientes</div></div></div>
+    <div class="bm-index-row"><div class="bm-num">06</div><div><div class="bm-it">A Marca</div><div class="bm-id">Universo, persona, pilares e a marca no mundo</div></div></div>
+  </div>
+
+  <!-- CH 01 DIVIDER -->
+  <div class="slide bm-slide bm-divider">
+    <img class="bm-dlogo" src="Logo/logo-anaera.png" alt="Anaera">
+    <div class="bm-dnum">01</div>
+    <div class="bm-dtitle">O Peso que<br>Ninguém Nomeou</div>
+    <div class="bm-ddesc">O mercado capilar brasileiro foi construído sobre o peso — nos produtos, na rotina, na cabeça e na cultura.</div>
+    <div class="bm-dbar"><span class="on"></span><span></span><span></span><span></span><span></span><span></span></div>
+  </div>
+
+  <!-- CH 01 - QUATRO PESOS -->
+  <div class="slide bm-slide bm-pad">
+    <div class="bm-eyebrow"><span>01 · O PESO</span><span>O problema</span></div>
+    <h2 class="bm-h2">Quatro pesos que a<br>consumidora carrega.</h2>
+    <p class="bm-lead">O mercado ensinou que cuidar de cabelo é complicado — que é preciso mais produtos, mais passos, mais controle. O peso não está só no fio.</p>
+    <table class="bm-table">
+      <tr><td class="bm-strong">Nos produtos<br><span class="bm-tag">Silicone · Petrolato</span></td><td>Fórmulas que acumulam sem tratar. Resultado imediato e temporário — o brilho some, o fio volta a pesar, e a consumidora culpa o próprio cabelo.</td></tr>
+      <tr><td class="bm-strong">Na rotina<br><span class="bm-tag">Cronogramas · 10 etapas</span></td><td>Métodos que exigem estudo e rotinas de oito, dez, doze passos. A indústria transformou cuidado em ritual longo, como se mais fosse sempre melhor.</td></tr>
+      <tr><td class="bm-strong">Na cabeça<br><span class="bm-tag">Ansiedade diária</span></td><td>Não saber o que o cabelo vai fazer. A mesma mulher que já lê rótulo de creme, ao olhar para o cabelo, encontra o mesmo mercado e o mesmo ciclo de sempre.</td></tr>
+      <tr><td class="bm-strong">Na cultura<br><span class="bm-tag">Domar · Corrigir</span></td><td>Décadas de pressão para alisar e controlar. Gerações que aprenderam a enxergar o próprio cabelo não como algo seu — mas como algo a ser corrigido.</td></tr>
+    </table>
+  </div>
+
+  <!-- CH 01 - PARADOXO -->
+  <div class="slide bm-slide bm-paradox">
+    <div class="bm-kicker">O Paradoxo</div>
+    <div class="bm-h1">Nunca se falou tanto sobre cabelo — e nunca a mulher se sentiu <em>tão sobrecarregada</em> com o próprio.</div>
+    <p>Tantos produtos, tantos conteúdos, tantos especialistas. Ainda assim, o cuidado ficou mais pesado. <b>O mercado capilar ficou para trás.</b></p>
+  </div>
+
+  <!-- CH 02 DIVIDER -->
+  <div class="slide bm-slide bm-divider has-img" style="background-image:url('imagens/marca/ela_cover.jpg');">
+    <img class="bm-dlogo" src="Logo/logo-anaera.png" alt="Anaera">
+    <div class="bm-dnum">02</div>
+    <div class="bm-dtitle">Ela</div>
+    <div class="bm-ddesc">Não é um dado demográfico. É alguém com uma história de decepção específica — e um desejo muito claro de sair dela.</div>
+    <div class="bm-dbar"><span class="on"></span><span class="on"></span><span></span><span></span><span></span><span></span></div>
+  </div>
+
+  <!-- CH 02 - A MULHER -->
+  <div class="slide bm-slide">
+    <div class="bm-split">
+      <img src="imagens/marca/ela_face.jpg" alt="Ela">
+      <div class="bm-splitbody">
+        <div class="bm-eyebrow" style="border-color:var(--gray1);"><span>02 · ELA</span><span></span></div>
+        <h2 class="bm-h2">A consumidora<br>informada,<br>cansada de promessas.</h2>
+        <p class="bm-lead">"Eu leio o rótulo antes de comprar. Prefiro pagar um pouco mais por algo que realmente funciona. Meu cabelo não aguenta mais química."</p>
+        <div class="bm-deflist">
+          <div class="bm-drow"><div class="bm-dk">Contexto</div><div class="bm-dv"><b>Mulher urbana, consumidora crítica.</b> Já migrou essa exigência para o skincare.</div></div>
+          <div class="bm-drow"><div class="bm-dk">Ela acredita</div><div class="bm-dv">Que cuidar de si deveria ser baseado em verdade — não em fé nem em embalagem bonita.</div></div>
+          <div class="bm-drow"><div class="bm-dk">Ela teme</div><div class="bm-dv">Gastar de novo com o que não funciona e piorar um cabelo já fragilizado por química.</div></div>
+          <div class="bm-drow"><div class="bm-dk">Ela deseja</div><div class="bm-dv"><b>Liberdade</b> — usar o cabelo como ele nasceu, com uma rotina simples e leve.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CH 02 - MAPA EMOCIONAL -->
+  <div class="slide bm-slide bm-pad">
+    <div class="bm-eyebrow"><span>02 · ELA</span><span>Mapa emocional</span></div>
+    <h2 class="bm-h2">O que ela sente,<br>teme e quer conquistar.</h2>
+    <div class="bm-3col">
+      <div><h4>O que ela sente</h4>
+        <p>Frustração quando o efeito bonito some em duas semanas.</p>
+        <p>Alívio ao encontrar algo que entrega o que promete.</p>
+        <p>Orgulho de ser uma consumidora crítica e informada.</p>
+        <p>Desejo profundo de liberdade.</p>
+      </div>
+      <div><h4>O que ela teme</h4>
+        <p>Gastar de novo com produto que não funciona.</p>
+        <p>Cabelo danificado por química, sem saber recuperar.</p>
+        <p>Rotinas complicadas, com produtos demais.</p>
+        <p>Confiar numa marca que só camuflava o problema.</p>
+      </div>
+      <div><h4>O que ela quer</h4>
+        <p>Cabelo saudável de verdade — não só na aparência.</p>
+        <p>Simplicidade: rotina rápida, eficaz, sem excesso.</p>
+        <p>Confiança nas próprias escolhas.</p>
+        <p>Usar o cabelo como ele nasceu.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- CH 02 - DOIS PERFIS -->
+  <div class="slide bm-slide bm-pad">
+    <div class="bm-eyebrow"><span>02 · ELA</span><span>Os dois perfis</span></div>
+    <h2 class="bm-h2">Duas mulheres,<br>a mesma crença de fundo.</h2>
+    <div class="bm-profcards">
+      <div class="bm-profcard"><div class="bm-pnum">01</div><h5>A pós-química recente</h5><p>Acabou de fazer coloração, alisamento ou progressiva. Está com medo de piorar o dano e foi orientada por tricologista a usar algo gentil. É o momento de maior urgência e menor tolerância a erro.</p></div>
+      <div class="bm-profcard"><div class="bm-pnum">02</div><h5>A cética de greenwashing</h5><p>Já comprou "natural" antes e se decepcionou ao perceber que era só marketing. Agora é exigente, lê rótulo com desconfiança e procura a marca que realmente prove o que promete.</p></div>
+    </div>
+    <div class="bm-creed">"Cuidar de si não deveria ser um ato de fé. Deveria ser baseado em verdade."</div>
+  </div>
+
+  <!-- CH 03 DIVIDER -->
+  <div class="slide bm-slide bm-divider">
+    <img class="bm-dlogo" src="Logo/logo-anaera.png" alt="Anaera">
+    <div class="bm-dnum">03</div>
+    <div class="bm-dtitle">O Território<br>Já Ocupado</div>
+    <div class="bm-ddesc">O problema não é a ausência de concorrentes — é o que cada um deles deixou de lado.</div>
+    <div class="bm-dbar"><span class="on"></span><span class="on"></span><span class="on"></span><span></span><span></span><span></span></div>
+  </div>
+
+  <!-- CH 03 - CONCORRENTES -->
+  <div class="slide bm-slide bm-pad">
+    <div class="bm-eyebrow"><span>03 · O MERCADO</span><span>Concorrentes diretos</span></div>
+    <h2 class="bm-h2">Cada marca escolheu<br>um atributo isolado.</h2>
+    <table class="bm-table">
+      <tr><th>Marca</th><th>Posicionamento</th><th>O que falta</th></tr>
+      <tr><td class="bm-strong">Hidratei</td><td class="bm-tag">Lifestyle + hidratação</td><td>Não fala em leveza nem na filosofia de menos é mais.</td></tr>
+      <tr><td class="bm-strong">ISZI</td><td class="bm-tag">Performance + inovação</td><td>Sem calor humano nem filosofia de cuidado; marca fria.</td></tr>
+      <tr><td class="bm-strong">Lola Cosmetics</td><td class="bm-tag">Lifestyle + identidade cultural</td><td>Não fala em ingredientes limpos, saúde científica nem leveza.</td></tr>
+      <tr><td class="bm-strong">PELCI</td><td class="bm-tag">Performance + cuidado científico</td><td>Foco restrito ao couro cabeludo; visual inconsistente.</td></tr>
+      <tr><td class="bm-strong">SEÜL</td><td class="bm-tag">Performance + credencial médica</td><td>Visual escuro e pesado que contradiz saúde e leveza.</td></tr>
+    </table>
+    <p class="bm-lead" style="margin-top:24px;">Todos falam de ingredientes — vegano, cruelty-free, sem parabenos. Nenhum integra <b>leveza física, filosófica e visual</b> como conceito central.</p>
+  </div>
+
+  <!-- CH 03 - MAPA DE CORES -->
+  <div class="slide bm-slide bm-pad">
+    <div class="bm-eyebrow"><span>03 · O MERCADO</span><span>Mapa de cores</span></div>
+    <h2 class="bm-h2">O território da leveza<br>está completamente vazio.</h2>
+    <p class="bm-lead">Todo o segmento ocupa cores saturadas ou pesadas. A paleta clara, natural e arejada não foi tocada por ninguém.</p>
+    <div class="bm-split" style="grid-template-columns:1fr 1fr; min-height:auto;">
+      <div>
+        <div class="bm-kicker" style="margin-bottom:16px;">O que o mercado usa</div>
+        <div class="bm-colorrow"><div class="bm-colorswatch" style="background:#2AA0B0;"></div><div><div class="bm-cname">Hidratei</div><div class="bm-cval">Azul turquesa</div></div></div>
+        <div class="bm-colorrow"><div class="bm-colorswatch" style="background:#7B5FA8;"></div><div><div class="bm-cname">ISZI</div><div class="bm-cval">Roxo / lilás</div></div></div>
+        <div class="bm-colorrow"><div class="bm-colorswatch" style="background:#E8A93A;"></div><div><div class="bm-cname">Lola</div><div class="bm-cval">Amarelo + laranja</div></div></div>
+        <div class="bm-colorrow"><div class="bm-colorswatch" style="background:#3A4A2A;"></div><div><div class="bm-cname">PELCI</div><div class="bm-cval">Verde musgo escuro</div></div></div>
+        <div class="bm-colorrow"><div class="bm-colorswatch" style="background:#1a1a1a;"></div><div><div class="bm-cname">SEÜL</div><div class="bm-cval">Preto / grafite</div></div></div>
+      </div>
+      <div>
+        <div class="bm-kicker" style="margin-bottom:16px;color:var(--coral);">O espaço vazio — Anaera</div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:20px;">
+          <div class="bm-swatchbig" style="background:var(--sage);color:var(--forest);">Sage</div>
+          <div class="bm-swatchbig" style="background:var(--cream);color:var(--forest);border:1px solid var(--gray1);">Creme</div>
+          <div class="bm-swatchbig" style="background:#ddc9a3;color:#4a3a1e;">Areia</div>
+        </div>
+        <p style="font-family:'Poppins',sans-serif;font-size:12.5px;color:#4a4a42;margin-bottom:18px;">Verde claro, creme quente, branco com calor. Uma paleta que trata o cabelo com a mesma serenidade estética que o skincare trata a pele.</p>
+        <div class="bm-quotecard-mock" style="background:var(--forest);color:#fff;min-height:auto;padding:20px 22px;">
+          <p style="color:var(--cream);font-size:14px;">Leveza visual: o oceano azul do segmento capilar natural.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CH 04 DIVIDER -->
+  <div class="slide bm-slide bm-divider has-img" style="background-image:url('imagens/marca/oportunidade_mountain.jpg');">
+    <img class="bm-dlogo" src="Logo/logo-anaera.png" alt="Anaera">
+    <div class="bm-dnum">04</div>
+    <div class="bm-dtitle">O Oceano Azul</div>
+    <div class="bm-ddesc">A primeira marca capilar que trata o cabelo com a mesma seriedade e serenidade que o skincare trata a pele.</div>
+    <div class="bm-dbar"><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span></span><span></span></div>
+  </div>
+
+  <!-- CH 04 - VENN -->
+  <div class="slide bm-slide bm-pad">
+    <div class="bm-eyebrow"><span>04 · A OPORTUNIDADE</span><span>As três levezas</span></div>
+    <h2 class="bm-h2">Nenhum concorrente está<br>na intersecção das três.</h2>
+    <div class="bm-venn-wrap">
+      <svg width="360" height="320" viewBox="0 0 360 320">
+        <circle cx="150" cy="130" r="110" fill="var(--sage)" opacity="0.55"/>
+        <circle cx="210" cy="130" r="110" fill="var(--sage)" opacity="0.55"/>
+        <circle cx="180" cy="210" r="110" fill="var(--sage)" opacity="0.55"/>
+        <text x="110" y="90" font-family="Poppins" font-size="13" font-weight="600" fill="var(--ink)">Física</text>
+        <text x="240" y="90" font-family="Poppins" font-size="13" font-weight="600" fill="var(--ink)">Filosófica</text>
+        <text x="150" y="290" font-family="Poppins" font-size="13" font-weight="600" fill="var(--ink)">Visual</text>
+        <text x="180" y="180" text-anchor="middle" font-family="Playfair Display" font-style="italic" font-size="17" fill="var(--ink)">Anaera</text>
+      </svg>
+    </div>
+    <div class="bm-3col" style="margin-top:10px;">
+      <div><h4 style="color:var(--forest);">Leveza física</h4><p>O produto não pesa no fio. A fórmula limpa permite usar menos e ter mais.</p></div>
+      <div><h4 style="color:var(--forest);">Leveza filosófica</h4><p>Menos é mais. Rotina simples, sem excesso, sem dez produtos para decorar.</p></div>
+      <div><h4 style="color:var(--forest);">Leveza visual</h4><p>Estética clara, natural e arejada — a paleta que nenhum concorrente tocou.</p></div>
+    </div>
+  </div>
+
+  <!-- CH 04 - VIRADA DE CATEGORIA -->
+  <div class="slide bm-slide bm-pad">
+    <div class="bm-eyebrow"><span>04 · A OPORTUNIDADE</span><span>A virada de categoria</span></div>
+    <h2 class="bm-h2">Trazer a filosofia do skincare<br>para o cuidado capilar.</h2>
+    <p class="bm-lead">As pessoas já leem rótulo de creme, já desconfiam de parabenos na pele, já buscam ingredientes com ciência. <b>Esse comportamento já existe — só não chegou no cabelo.</b></p>
+    <div class="bm-mockrow">
+      <div style="position:relative;">
+        <img src="imagens/marca/skincare_bag.jpg" style="width:100%;height:280px;object-fit:cover;">
+        <div style="position:absolute;bottom:0;left:0;right:0;background:linear-gradient(0deg,rgba(0,0,0,0.6),transparent);color:#fff;padding:14px;font-family:'Poppins',sans-serif;font-size:11px;">A seriedade do skincare — aplicada ao fio.</div>
+      </div>
+      <div style="position:relative;">
+        <img src="imagens/marca/hair_routine.jpg" style="width:100%;height:280px;object-fit:cover;">
+        <div style="position:absolute;bottom:0;left:0;right:0;background:linear-gradient(0deg,rgba(0,0,0,0.6),transparent);color:#fff;padding:14px;font-family:'Poppins',sans-serif;font-size:11px;">Rotina simples, gesto de cuidado, não de esforço.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CH 05 DIVIDER -->
+  <div class="slide bm-slide bm-divider">
+    <img class="bm-dlogo" src="Logo/logo-anaera.png" alt="Anaera">
+    <div class="bm-dnum">05</div>
+    <div class="bm-dtitle">Não é Aposta.<br>É Fato.</div>
+    <div class="bm-ddesc">O produto já funciona. Isso não é uma aposta — é um fato, escrito na fórmula e sentido no fio.</div>
+    <div class="bm-dbar"><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span></span></div>
+  </div>
+
+  <!-- CH 05 - FORMULAÇÃO -->
+  <div class="slide bm-slide bm-pad">
+    <div class="bm-eyebrow"><span>05 · A PROVA</span><span>A formulação</span></div>
+    <h2 class="bm-h2">Uma base limpa —<br>e ativos que o fio absorve.</h2>
+    <div class="bm-formrow">
+      <div class="bm-formstat"><div class="bm-fv">85%</div><div class="bm-fl">Origem Natural</div></div>
+      <div class="bm-formstat"><div class="bm-fv">0%</div><div class="bm-fl">Parabenos</div></div>
+      <div class="bm-formstat"><div class="bm-fv">0%</div><div class="bm-fl">Petrolatos</div></div>
+      <div class="bm-formstat"><div class="bm-fv">0%</div><div class="bm-fl">Silicones</div></div>
+    </div>
+    <div class="bm-kicker">Os ativos que o fio absorve de verdade</div>
+    <div class="bm-ativos">
+      <div class="bm-ativo"><b>Sálvia Hispânica · chia</b><span>Hidratação profunda</span></div>
+      <div class="bm-ativo"><b>Trehalose</b><span>Retenção de umidade</span></div>
+      <div class="bm-ativo"><b>Panthenol · Pró-vitamina B5</b><span>Reparo e maciez</span></div>
+      <div class="bm-ativo"><b>Tocopherol · Vitamina E</b><span>Antioxidante</span></div>
+      <div class="bm-ativo"><b>Linum · linhaça</b><span>Película protetora e desembaraço</span></div>
+      <div class="bm-ativo"><b>Arginine · Itaconic Acid</b><span>Suporte à fibra capilar</span></div>
+    </div>
+  </div>
+
+  <!-- CH 05 - A LINHA -->
+  <div class="slide bm-slide bm-pad">
+    <div class="bm-eyebrow"><span>05 · A PROVA</span><span>A linha</span></div>
+    <h2 class="bm-h2">Uma rotina mínima que<br>entrega o resultado inteiro.</h2>
+    <p class="bm-lead">Shampoo, condicionador e leave-in entregam o mesmo resultado de uma rotina completa de quatro produtos de outras marcas — sem pesar.</p>
+    <div class="pgrid" style="grid-template-columns:repeat(4,1fr);">
+      <div class="pcard"><img src="produtos/shampoo.jpg" alt="Shampoo"><div class="pinfo"><div class="pn2">Shampoo</div><div class="pp">Base diária</div></div></div>
+      <div class="pcard"><img src="produtos/condicionador.jpg" alt="Condicionador"><div class="pinfo"><div class="pn2">Condicionador</div><div class="pp">Complemento</div></div></div>
+      <div class="pcard"><img src="produtos/leavein.jpg" alt="Leave-in"><div class="pinfo"><div class="pn2">Leave-in</div><div class="pp">Produto-herói</div></div></div>
+      <div class="pcard"><img src="produtos/mascara.jpg" alt="Máscara"><div class="pinfo"><div class="pn2">Máscara</div><div class="pp">Tratamento semanal</div></div></div>
+    </div>
+  </div>
+
+  <!-- CH 05 - PRIMEIRAS CLIENTES -->
+  <div class="slide bm-slide">
+    <div class="bm-split">
+      <img src="imagens/marca/sunset_window.jpg" alt="Cliente Anaera">
+      <div class="bm-splitbody">
+        <div class="bm-eyebrow" style="border-color:var(--gray1);"><span>05 · A PROVA</span><span>As primeiras clientes</span></div>
+        <h2 class="bm-h2">As palavras vieram<br>sozinhas.</h2>
+        <div class="bm-testi"><div class="bm-tlabel">Leveza — a mais citada</div><p>"Cabelo ficou super leve e macio. Com pouco produto já atinjo o resultado que quero, sem pesar nadinha."</p></div>
+        <div class="bm-testi"><div class="bm-tlabel">Liberdade — o feedback mais revelador</div><p>"Me deu a liberdade de usar meu cabelo da forma como ele é, sem aquele aspecto bagunçado que antes ficava."</p></div>
+        <div class="bm-testi" style="border:none;"><div class="bm-tlabel">Resultado sem esforço</div><p>"Até tomei chuva e o cabelo ficou super alinhado. Brilho lindo, não pesou, e ainda ajudou a desembaraçar."</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CH 06 DIVIDER -->
+  <div class="slide bm-slide bm-divider">
+    <img class="bm-dlogo" src="Logo/logo-anaera.png" alt="Anaera">
+    <div class="bm-dnum">06</div>
+    <div class="bm-dtitle">A Marca</div>
+    <div class="bm-ddesc">A amiga que estudou o assunto e te conta a verdade com carinho — não o laboratório que te entrega um laudo.</div>
+    <div class="bm-dbar"><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span></div>
+  </div>
+
+  <!-- CH 06 - UNIVERSO VISUAL -->
+  <div class="slide bm-slide bm-pad">
+    <div class="bm-eyebrow"><span>06 · A MARCA</span><span>Universo visual</span></div>
+    <h2 class="bm-h2">A atmosfera da leveza.</h2>
+    <p class="bm-lead">Luz natural quente, movimento, botânico, o fio que respira. O território sensorial onde a marca vive.</p>
+    <div class="bm-moodgrid">
+      <div><img src="imagens/marca/leaves_hair.jpg"></div>
+      <div class="bm-quotecell"><p>"O fio que se move sem pedir licença."</p></div>
+      <div><img src="imagens/marca/hair_fiber.jpg"></div>
+      <div><img src="imagens/marca/water_ripple.jpg"></div>
+      <div><img src="imagens/marca/rosemary_oil.jpg"></div>
+      <div><img src="imagens/marca/jumping_sunset.jpg"></div>
+    </div>
+  </div>
+
+  <!-- CH 06 - PERSONA -->
+  <div class="slide bm-slide">
+    <div class="bm-split">
+      <img src="imagens/marca/silk_profile.jpg" alt="Persona Anaera">
+      <div class="bm-splitbody">
+        <div class="bm-eyebrow" style="border-color:var(--gray1);"><span>06 · A MARCA · PERSONA</span><span></span></div>
+        <div class="bm-quotecard-mock" style="border:none;text-align:left;padding:0;min-height:auto;margin-bottom:24px;">
+          <p style="font-size:18px;">"Uma mulher de cerca de 35 anos, serena e segura, que estudou o assunto e fala com autoridade tranquila — nunca grita, nunca promete milagre."</p>
+        </div>
+        <div class="bm-deflist">
+          <div class="bm-drow"><div class="bm-dk">Roupas</div><div class="bm-dv">Linho e algodão, tons neutros, caimento solto.</div></div>
+          <div class="bm-drow"><div class="bm-dk">Perfume</div><div class="bm-dv">Amadeirado floral discreto.</div></div>
+          <div class="bm-drow"><div class="bm-dk">Música</div><div class="bm-dv">MPB contemporânea, indie folk, acústico.</div></div>
+          <div class="bm-drow"><div class="bm-dk">Admira</div><div class="bm-dv">La Roche-Posay, Sette Natural, Fadani.</div></div>
+          <div class="bm-drow"><div class="bm-dk">Nunca faria</div><div class="bm-dv">Prometer resultado em 24h. Linguagem de urgência.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CH 06 - ARQUÉTIPO -->
+  <div class="slide bm-slide bm-pad">
+    <div class="bm-eyebrow"><span>06 · A MARCA</span><span>Arquétipo e voz</span></div>
+    <h2 class="bm-h2">Sábio + Cuidador.</h2>
+    <div class="bm-split" style="grid-template-columns:1fr 1fr; min-height:auto; margin-bottom:36px;">
+      <div><h4 style="font-family:'Playfair Display',serif;font-size:18px;color:var(--ink);margin:0 0 10px;">Sábio</h4><p class="bm-lead" style="margin:0;">Busca a verdade, valoriza evidência, ajuda a enxergar com clareza o que antes estava oculto.</p></div>
+      <div><h4 style="font-family:'Playfair Display',serif;font-size:18px;color:var(--ink);margin:0 0 10px;">Cuidador</h4><p class="bm-lead" style="margin:0;">Gera o calor humano que impede o Sábio de ser frio. Transforma conhecimento em cuidado genuíno.</p></div>
+    </div>
+    <div class="bm-kicker">Tom de voz</div>
+    <div class="feat-grid c4">
+      <div class="feat"><div class="ft">Honesto</div><div class="fd">Sempre explica o porquê, nunca apenas afirma.</div></div>
+      <div class="feat"><div class="ft">Didático</div><div class="fd">Traduz ciência em linguagem que qualquer pessoa entende.</div></div>
+      <div class="feat"><div class="ft">Acolhedor</div><div class="fd">Cuida sem ser piegas, informa sem ser fria.</div></div>
+      <div class="feat"><div class="ft">Não urgente</div><div class="fd">Nunca usa "compre agora" ou superlativos vazios.</div></div>
+    </div>
+  </div>
+
+  <!-- CH 06 - 4 PILARES -->
+  <div class="slide bm-slide bm-pad">
+    <div class="bm-eyebrow"><span>06 · A MARCA</span><span>Os quatro pilares</span></div>
+    <h2 class="bm-h2">Livre · Leve · Solta · Saudável</h2>
+    <table class="bm-table">
+      <tr><td class="bm-strong">Livre</td><td>Do acúmulo químico que pesava. Da obrigação de camuflar, domar, disfarçar. Cuidado de verdade devolve — não toma.</td></tr>
+      <tr><td class="bm-strong">Leve</td><td>Leveza em três dimensões ao mesmo tempo: física, filosófica e visual. Não é adjetivo — é uma filosofia de cuidado.</td></tr>
+      <tr><td class="bm-strong">Solta</td><td>O fio que respira, que se move, que tem presença sem esforço. O cabelo como expressão natural de quem a mulher é.</td></tr>
+      <tr><td class="bm-strong">Saudável</td><td>A única palavra verificável no rótulo. 85% natural, ativos que o fio absorve — saúde comprovada, não aparência de saúde.</td></tr>
+    </table>
+  </div>
+
+  <!-- CH 06 - A MARCA NO MUNDO -->
+  <div class="slide bm-slide bm-pad">
+    <div class="bm-eyebrow"><span>06 · A MARCA</span><span>A marca no mundo</span></div>
+    <h2 class="bm-h2">A voz da Anaera,<br>fora do feed.</h2>
+    <div class="bm-quotecard-mock" style="background:var(--forest); margin-bottom:20px;">
+      <div>
+        <p style="color:var(--cream);">Usa pouco. Sente muito.</p>
+        <span class="bm-mocklogo" style="color:var(--cream);">ANAERA</span>
+      </div>
+    </div>
+    <div class="bm-mockrow">
+      <div class="bm-quotecard-mock">
+        <div>
+          <p style="font-size:16px;">O fio que se move<br>sem pedir licença.</p>
+          <span class="bm-mocklogo">ANAERA</span>
+        </div>
+      </div>
+      <div class="bm-ig-mock">
+        <div class="bm-ighead"><div class="bm-igavatar"></div><div><div class="bm-igname">anaera.care</div></div></div>
+        <div class="bm-igbio">Escolha um cuidado que não pesa ↓<br>Para um fio livre, leve, solto e saudável.<br>🌿 85% natural · Sem silicones nem petrolatos</div>
+        <div class="bm-iggrid">
+          <img src="imagens/marca/leaves_hair.jpg"><img src="produtos/anaera_essencial.jpg"><img src="imagens/marca/water_ripple.jpg">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CLOSING -->
+  <div class="slide bm-slide bm-closing">
+    <img src="Logo/logo-anaera.png" style="height:60px;filter:brightness(0) invert(1);">
+    <div class="bm-serif bm-serif">Cuidado que não pesa.</div>
+    <div class="bm-pillars">Livre · Leve · Solta · Saudável</div>
+    <p style="font-family:'Poppins',sans-serif;font-size:10px;color:#8a9478;margin-top:50px;">ANAERA — DOCUMENTAÇÃO DE MARCA · 2026</p>
+  </div>
+
+</div>
+
+
+<!-- ============ TAB 1 — INFORMAÇÕES ANAERA ============ -->
+<div class="tab-content" id="tab-info">
+
+  <!-- COVER -->
+  <div class="slide hero">
+    <div class="imgcol"><img src="Logo/logo-anaera.png" alt="Anaera"></div>
+    <div class="textcol">
+      <div class="card">
+        <div class="kicker">Ficha de Referência</div>
+        <h1>Informações<br>Anaera</h1>
+        <p>Nicho de atuação: cosméticos capilares. Base de dados completa da marca, produtos, público e concorrência.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRODUTOS -->
+  <div class="slide slide-pad">
+    <div class="head"><span class="lbl">Esteira de Produtos</span><span class="num">01.</span></div>
+    <h2 class="stitle">Produtos</h2>
+    <div class="pgrid">
+      <div class="pcard"><img src="produtos/shampoo.jpg" alt="Shampoo"><div class="pinfo"><div class="pn2">Shampoo</div><div class="pp">R$ 54,90</div></div></div>
+      <div class="pcard"><img src="produtos/condicionador.jpg" alt="Condicionador"><div class="pinfo"><div class="pn2">Condicionador</div><div class="pp">R$ 54,90</div></div></div>
+      <div class="pcard"><img src="produtos/mascara.jpg" alt="Máscara"><div class="pinfo"><div class="pn2">Máscara</div><div class="pp">R$ 63,00</div></div></div>
+      <div class="pcard"><img src="produtos/leavein.jpg" alt="Leave-in"><div class="pinfo"><div class="pn2">Leave-in</div><div class="pp">R$ 63,00</div></div></div>
+      <div class="pcard"><img src="produtos/anaera_essencial.jpg" alt="Kit Essencial"><div class="pinfo"><div class="pn2">Kit Essencial</div><div class="pp">R$ 99,00</div></div></div>
+      <div class="pcard"><img src="produtos/anaera_ritmo.jpg" alt="Kit Ritmo"><div class="pinfo"><div class="pn2">Kit Ritmo</div><div class="pp">R$ 162,00</div></div></div>
+      <div class="pcard"><img src="produtos/anaera_plena.jpg" alt="Kit Plena"><div class="pinfo"><div class="pn2">Kit Plena</div><div class="pp">R$ 225,00</div></div></div>
+    </div>
+  </div>
+
+  <!-- DIFERENCIAIS -->
+  <div class="slide slide-pad">
+    <div class="head"><span class="lbl">Quebra de Objeções</span><span class="num">02.</span></div>
+    <h2 class="stitle">Diferenciais</h2>
+    <div class="feat-grid c4">
+      <div class="feat"><div class="ft">Sem silicone e petrolato</div><div class="fd">O resultado percebido é fruto de tratamento real, não de camuflagem temporária.</div></div>
+      <div class="feat"><div class="ft">Ativos que o fio absorve</div><div class="fd">Chia, pantenol, linhaça e trehalose penetram na fibra — tratamento interno, não superficial.</div></div>
+      <div class="feat"><div class="ft">Use menos, sinta mais</div><div class="fd">Rendimento superior faz o custo por aplicação ser menor do que aparenta.</div></div>
+      <div class="feat"><div class="ft">Rotina de 3 com resultado de 10</div><div class="fd">Shampoo, condicionador e leave-in substituem protocolos complexos.</div></div>
+      <div class="feat"><div class="ft">Proteção térmica real</div><div class="fd">Validada na prática, sem comprometer a saúde dos fios.</div></div>
+      <div class="feat"><div class="ft">Resultado duradouro</div><div class="fd">Absorção e recuperação da fibra — progressivo, não cosmético temporário.</div></div>
+      <div class="feat"><div class="ft">Eficaz em loiros e pós-química</div><div class="fd">Testada e validada em cabelos altamente sensibilizados.</div></div>
+    </div>
+  </div>
+
+  <!-- OBJETIVOS -->
+  <div class="slide slide-pad">
+    <div class="head"><span class="lbl">Metas</span><span class="num">03.</span></div>
+    <h2 class="stitle">Objetivos e Meta</h2>
+    <div class="stat-row c4">
+      <div class="stat"><div class="slabel">Meta Faturamento</div><div class="sval">R$ 50.000</div></div>
+      <div class="stat"><div class="slabel">Cenário Atual</div><div class="sval">R$ 6.238</div></div>
+      <div class="stat"><div class="slabel">Horizonte</div><div class="sval">6 meses</div></div>
+      <div class="stat accent"><div class="slabel">Gap a Fechar</div><div class="sval">R$ 43.762</div></div>
+    </div>
+
+    <div class="progress-row">
+      <div class="progress-donut" style="--pct:12.48%;">
+        <div class="progress-center"><div class="pbig">12,48%</div><div class="psmall">da meta</div></div>
+      </div>
+      <div class="progress-donut" style="--pct:18.52%;">
+        <div class="progress-center"><div class="pbig">18,52%</div><div class="psmall">retenção</div></div>
+      </div>
+      <div style="max-width:320px;">
+        <div class="ft" style="text-transform:uppercase;font-size:11px;font-weight:600;color:var(--forest);margin-bottom:8px;">Progresso atual</div>
+        <div class="fd" style="font-size:12px;color:#3d3d34;">12,48% da meta de R$50.000 já foi atingido (R$6.238). Desse total, a alavanca de <b style="color:var(--forest);">Retenção/CRM já responde por 18,52% das vendas</b> — a segunda maior fonte de receita depois da Prospecção de Sócios.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PÚBLICO-ALVO -->
+  <div class="slide" style="display:grid; grid-template-columns:340px 1fr; min-height:560px;">
+    <div class="silhouette-wrap">
+      <img src="imagens/publico_alvo_moodboard.png" alt="Público-alvo Anaera">
+    </div>
+    <div class="slide-pad" style="padding-left:44px;">
+      <div class="head"><span class="lbl">Mapa da Empatia</span><span class="num">04.</span></div>
+      <h2 class="stitle">Público-alvo</h2>
+      <div class="feat-grid c4">
+        <div class="feat"><div class="ft">Faixa etária</div><div class="fd">25 a 45 anos</div></div>
+        <div class="feat"><div class="ft">Localização</div><div class="fd">Estado de São Paulo</div></div>
+        <div class="feat"><div class="ft">Gênero</div><div class="fd">Predominantemente feminino</div></div>
+        <div class="feat"><div class="ft">Momento de vida</div><div class="fd">Valoriza autocuidado, bem-estar e soluções de alta qualidade</div></div>
+      </div>
+      <h3 class="ssub">Perfis</h3>
+    <div class="feat-grid c2">
+      <div class="feat"><div class="ft">Perfil 1 — Pós-química recente</div><div class="fd">Alta urgência de compra, baixa tolerância a erro, busca indicação de cabeleireiros/tricologistas.</div></div>
+      <div class="feat"><div class="ft">Perfil 2 — Desconfiada de "natural"</div><div class="fd">Pesquisa ingredientes, lê rótulos, busca transparência e prova.</div></div>
+    </div>
+    <h3 class="ssub">Dores &amp; Critérios de Decisão</h3>
+    <div class="feat-grid c2">
+      <div class="feat"><div class="ft">Principais dores</div><div class="fd">Queda de cabelo, ressecamento, quebra, sensibilidade pós-química, desconfiança de marcas naturais.</div></div>
+      <div class="feat"><div class="ft">Critérios de decisão</div><div class="fd">Segurança da fórmula, transparência, recomendação profissional, depoimentos reais.</div></div>
+    </div>
+    </div>
+  </div>
+
+  <!-- CONCORRENTES -->
+  <div class="slide slide-pad">
+    <div class="head"><span class="lbl">Análise Competitiva</span><span class="num">05.</span></div>
+    <h2 class="stitle">Concorrentes</h2>
+    <table class="mtable">
+      <tr><th>Marca</th><th>Posicionamento</th><th>Força Competitiva</th></tr>
+      <tr><td>Hidratei</td><td>Lifestyle + Hidratação</td><td>Reconhecimento digital, transformação visual</td></tr>
+      <tr><td>ISZI Cosméticos</td><td>Performance + Inovação</td><td>Nanotecnologia, autonomia feminina</td></tr>
+      <tr><td>Lola Cosmetics</td><td>Lifestyle + Identidade Cultural</td><td>Identidade forte, conexão emocional</td></tr>
+      <tr><td>PELCI</td><td>Performance + Cuidado Científico</td><td>Clean beauty, biotecnologia</td></tr>
+      <tr><td>SEÜL Beauty</td><td>Performance + Credencial Médica</td><td>Autoridade técnica, ciência</td></tr>
+    </table>
+    <h3 class="ssub">Indiretos</h3>
+    <div class="feat-grid c4">
+      <div class="feat"><div class="ft">Mercado de massa</div><div class="fd">Pantene, Elseve, Seda — preço e distribuição</div></div>
+      <div class="feat"><div class="ft">Salões profissionais</div><div class="fd">Disputam orçamento de recuperação capilar</div></div>
+      <div class="feat"><div class="ft">Skincare premium</div><div class="fd">La Roche-Posay, CeraVe — autocuidado consciente</div></div>
+      <div class="feat"><div class="ft">Greenwashing</div><div class="fd">Marcas "naturais" sem diferenciação técnica</div></div>
+    </div>
+  </div>
+
+  <!-- SAZONALIDADE -->
+  <div class="slide slide-pad">
+    <div class="head"><span class="lbl">Calendário</span><span class="num">06.</span></div>
+    <h2 class="stitle">Sazonalidade</h2>
+    <p style="font-size:11px;color:#4a4a42;margin:0 0 4px;">Intensidade de oportunidade comercial por mês</p>
+    <div class="barchart">
+      <div class="bc-col"><div class="bc-bar" style="height:50%;"></div><div class="bc-lbl">Jan</div></div>
+      <div class="bc-col"><div class="bc-bar" style="height:40%;"></div><div class="bc-lbl">Fev</div></div>
+      <div class="bc-col"><div class="bc-bar peak" style="height:60%;"></div><div class="bc-lbl">Mar</div></div>
+      <div class="bc-col"><div class="bc-bar" style="height:50%;"></div><div class="bc-lbl">Abr</div></div>
+      <div class="bc-col"><div class="bc-bar peak" style="height:90%;"></div><div class="bc-lbl">Mai</div></div>
+      <div class="bc-col"><div class="bc-bar" style="height:40%;"></div><div class="bc-lbl">Jun</div></div>
+      <div class="bc-col"><div class="bc-bar" style="height:50%;"></div><div class="bc-lbl">Jul</div></div>
+      <div class="bc-col"><div class="bc-bar" style="height:50%;"></div><div class="bc-lbl">Ago</div></div>
+      <div class="bc-col"><div class="bc-bar" style="height:60%;"></div><div class="bc-lbl">Set</div></div>
+      <div class="bc-col"><div class="bc-bar" style="height:70%;"></div><div class="bc-lbl">Out</div></div>
+      <div class="bc-col"><div class="bc-bar peak" style="height:100%;"></div><div class="bc-lbl">Nov</div></div>
+      <div class="bc-col"><div class="bc-bar peak" style="height:80%;"></div><div class="bc-lbl">Dez</div></div>
+    </div>
+    <table class="mtable">
+      <tr><th>Período</th><th>Sazonalidade</th><th>Comportamento</th></tr>
+      <tr><td>Janeiro</td><td>Verão e férias</td><td>Exposição intensa ao sol, mar e piscina</td></tr>
+      <tr><td>Fev/Março</td><td>Carnaval</td><td>Penteados, químicas temporárias, calor</td></tr>
+      <tr><td>Março</td><td>Dia da Mulher</td><td>Interesse em autocuidado e bem-estar</td></tr>
+      <tr><td>Abr/Maio</td><td>Entrada do outono</td><td>Ressecamento e queda sazonal dos fios</td></tr>
+      <tr><td>Maio</td><td>Dia das Mães</td><td>Compra de presentes premium</td></tr>
+      <tr><td>Junho</td><td>Início do inverno</td><td>Banhos quentes, ressecamento, frizz</td></tr>
+      <tr><td>Julho</td><td>Férias/inverno</td><td>Dedicação a rotinas de tratamento</td></tr>
+      <tr><td>Agosto</td><td>Pós-inverno</td><td>Percepção de danos acumulados</td></tr>
+      <tr><td>Setembro</td><td>Primavera</td><td>Renovação e preparação para o verão</td></tr>
+      <tr><td>Outubro</td><td>Pré-verão</td><td>Intensificação de cuidados preventivos</td></tr>
+      <tr><td>Novembro</td><td>Black Friday</td><td>Alta intenção de compra e promoções</td></tr>
+      <tr><td>Dezembro</td><td>Festas/verão</td><td>Beleza, praticidade</td></tr>
+    </table>
+  </div>
+
+  <!-- PARCEIROS -->
+  <div class="slide slide-pad">
+    <div class="head"><span class="lbl">Rede Atual</span><span class="num">07.</span></div>
+    <h2 class="stitle">Parceiros</h2>
+    <div class="stat-row c4">
+      <div class="stat"><div class="slabel">Influenciadores hoje</div><div class="sval">2</div></div>
+      <div class="stat"><div class="slabel">PDV hoje</div><div class="sval">2</div></div>
+    </div>
+
+    <h3 class="ssub">Rede Atual</h3>
+    <div class="team-grid">
+      <div class="team-card">
+        <img src="imagens/larissa_santi.png" alt="Larissa Santi">
+        <div class="overlay">
+          <div class="trole">Influenciadora</div>
+          <div class="tname">Larissa Santi</div>
+          <div class="thandle"><a href="https://www.instagram.com/larisanti0/" target="_blank">@larisanti0</a></div>
+        </div>
+      </div>
+      <div class="team-card">
+        <img src="imagens/gabriela_tomazini.png" alt="Gabriela Tomazini">
+        <div class="overlay">
+          <div class="trole">Influenciadora</div>
+          <div class="tname">Gabriela Tomazini</div>
+          <div class="thandle"><a href="https://www.instagram.com/gabrielatomazini/" target="_blank">@gabrielatomazini</a></div>
+        </div>
+      </div>
+      <div class="team-card">
+        <img src="imagens/juliana_oriani.png" alt="Juliana Oriani">
+        <div class="overlay">
+          <div class="trole">PDV · Tricologista</div>
+          <div class="tname">Juliana Oriani</div>
+          <div class="thandle"><a href="https://www.instagram.com/julianaoriani.tricologista/" target="_blank">@julianaoriani.tricologista</a></div>
+        </div>
+      </div>
+      <div class="team-card">
+        <img src="imagens/camila_silva.png" alt="Camila Silva">
+        <div class="overlay">
+          <div class="trole">PDV</div>
+          <div class="tname">Camila Silva</div>
+          <div class="thandle"><a href="https://www.instagram.com/camilasilvaoficial/" target="_blank">@camilasilvaoficial</a></div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="slidefoot">Fonte: documento "Informações Anaera" (Notion export)</footer>
+  </div>
+
+</div>
+
+
+<!-- ============ TAB 1.5 — ENGRENAGEM DE CRESCIMENTO ============ -->
+<div class="tab-content" id="tab-engrenagem">
+
+  <!-- COVER -->
+  <div class="slide hero">
+    <div class="imgcol"><img src="Logo/logo-anaera.png" alt="Anaera"></div>
+    <div class="textcol">
+      <div class="card">
+        <div class="kicker">Growth Model</div>
+        <h1>Engrenagem de<br>Crescimento</h1>
+        <p>Como a Anaera cresce hoje: alavancas atuais, distribuição de receita por canal e evolução mês a mês.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ALAVANCAS ATUAIS -->
+  <div class="slide slide-pad">
+    <div class="head"><span class="lbl">Growth Model</span><span class="num">01.</span></div>
+    <h2 class="stitle">Alavancas Atuais de Crescimento</h2>
+    <div class="eco-wrap" style="margin-bottom:30px;">
+      <div class="eco-levers">
+        <div class="eco-box">Prosp. Sócios</div><div class="eco-box">Orgânico Social</div><div class="eco-box">Influência</div>
+        <div class="eco-box">PDV Parceiros</div><div class="eco-box">MGM</div><div class="eco-box">Marketplace</div>
+        <div class="eco-box">Mídia Paga</div>
+      </div>
+      <div class="eco-arrow">→</div>
+      <div class="eco-conv">Ambiente de<br>Conversão</div>
+      <div class="eco-arrow">←</div>
+      <div class="eco-crm">CRM / Clube ANA<br>retenção</div>
+    </div>
+
+    <div class="donut-row" style="display:flex;align-items:center;gap:36px;margin-bottom:34px;">
+      <div style="position:relative;">
+        <div style="width:170px;height:170px;border-radius:50%;background:conic-gradient(
+          var(--forest) 0% 62.96%,
+          #5c7a4a 62.96% 81.48%,
+          #8fae6d 81.48% 88.89%,
+          #b0bd9b 88.89% 94.45%,
+          var(--coral) 94.45% 96.30%,
+          var(--gold) 96.30% 98.15%,
+          var(--gray2) 98.15% 100%
+        );"></div>
+        <div style="position:absolute;top:28px;left:28px;width:114px;height:114px;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;">
+          <div style="font-size:20px;font-weight:700;color:var(--forest);">63%</div>
+          <div style="font-size:8px;color:#4a4a42;max-width:80px;">só Prospecção de Sócios</div>
+        </div>
+      </div>
+      <div style="font-size:11.5px;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:7px;"><span style="width:10px;height:10px;background:var(--forest);display:inline-block;"></span>Prospecção de Sócios — 62,96%</div>
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:7px;"><span style="width:10px;height:10px;background:#5c7a4a;display:inline-block;"></span>CRM – Retenção — 18,52%</div>
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:7px;"><span style="width:10px;height:10px;background:#8fae6d;display:inline-block;"></span>PDV com Parceiros — 7,41%</div>
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:7px;"><span style="width:10px;height:10px;background:#b0bd9b;display:inline-block;"></span>Influenciador — 5,56%</div>
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:7px;"><span style="width:10px;height:10px;background:var(--coral);display:inline-block;"></span>Mídia Paga — 1,85%</div>
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:7px;"><span style="width:10px;height:10px;background:var(--gold);display:inline-block;"></span>Orgânico Social — 1,85%</div>
+        <div style="display:flex;align-items:center;gap:8px;"><span style="width:10px;height:10px;background:var(--gray2);display:inline-block;"></span>MGM + Marketplace — 1,85%</div>
+      </div>
+    </div>
+
+    <table class="mtable">
+      <tr><th>Canal</th><th>Nº Vendas</th><th>% Vendas</th><th>Valor Captado</th><th>TM</th></tr>
+      <tr><td>Prospecção de Sócios</td><td>34</td><td>62,96%</td><td>R$ 5.082,00</td><td>R$ 149,47</td></tr>
+      <tr><td>CRM – Retenção</td><td>10</td><td>18,52%</td><td>R$ 847,91</td><td>R$ 84,79</td></tr>
+      <tr><td>PDV com Parceiros</td><td>4</td><td>7,41%</td><td>R$ 559,80</td><td>R$ 139,95</td></tr>
+      <tr><td>Influenciador</td><td>3</td><td>5,56%</td><td>R$ 260,00</td><td>R$ 86,67</td></tr>
+      <tr><td>Mídia Paga</td><td>1</td><td>1,85%</td><td>R$ 62,35</td><td>R$ 62,35</td></tr>
+      <tr><td>Orgânico Social</td><td>1</td><td>1,85%</td><td>R$ 97,93</td><td>R$ 97,93</td></tr>
+      <tr><td>MGM</td><td>1</td><td>1,85%</td><td>R$ 98,02</td><td>R$ 98,02</td></tr>
+      <tr><td>Marketplace</td><td>0</td><td>0,00%</td><td>R$ 0,00</td><td>—</td></tr>
+      <tr><td>TOTAL</td><td>54</td><td>100,00%</td><td>R$ 7.020,84</td><td>R$ 130,02</td></tr>
+    </table>
+
+    <h3 class="ssub">Crescimento acumulado mês a mês</h3>
+
+    <div class="barchart" style="height:150px;">
+      <div class="bc-col"><div style="font-size:9px;color:var(--forest);margin-bottom:4px;">R$3.118</div><div class="bc-bar" style="height:50%;background:var(--sage);"></div><div class="bc-lbl">Abril</div></div>
+      <div class="bc-col"><div style="font-size:9px;color:var(--forest);margin-bottom:4px;">R$4.276</div><div class="bc-bar" style="height:68%;background:var(--sage);"></div><div class="bc-lbl">Maio</div></div>
+      <div class="bc-col"><div style="font-size:9px;color:var(--forest);margin-bottom:4px;">R$6.286</div><div class="bc-bar peak" style="height:100%;background:var(--forest);"></div><div class="bc-lbl">Junho</div></div>
+    </div>
+
+    <table class="mtable">
+      <tr><th>Indicador</th><th>Abril</th><th>Maio</th><th>Junho</th></tr>
+      <tr><td>Investimento (cum.)</td><td>R$ 937,27</td><td>R$ 1.897,03</td><td>R$ 2.784,96</td></tr>
+      <tr><td>Ativações (cum.)</td><td>24,00</td><td>33,00</td><td>53,88</td></tr>
+      <tr><td>Receita por ativação</td><td>R$ 129,91</td><td>R$ 129,58</td><td>R$ 116,67</td></tr>
+      <tr><td>Receita total (cum.)</td><td>R$ 3.117,67</td><td>R$ 4.275,79</td><td>R$ 6.285,93</td></tr>
+      <tr><td>Lucro (cum.)</td><td>R$ 2.180,40</td><td>R$ 2.378,76</td><td>R$ 3.500,97</td></tr>
+    </table>
+  </div>
+
+</div>
+
+
+<!-- ============ TAB 1.7 — MODELAGEM DE DADOS E PROJEÇÃO ============ -->
+<div class="tab-content" id="tab-modelagem">
+
+  <!-- COVER -->
+  <div class="slide hero">
+    <div class="imgcol"><img src="Logo/logo-anaera.png" alt="Anaera"></div>
+    <div class="textcol">
+      <div class="card">
+        <div class="kicker">Growth Model 01 · Baseline</div>
+        <h1>Modelagem de Dados e<br>Projeção de Crescimento</h1>
+        <p>Se a Anaera continuar no ritmo atual, sem nenhuma otimização, onde ela chega em dezembro?</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- OBJETIVOS E METAS -->
+  <div class="slide slide-pad">
+    <div class="head"><span class="lbl">Metas</span><span class="num">01.</span></div>
+    <h2 class="stitle">Objetivos e Metas</h2>
+    <div class="stat-row c4">
+      <div class="stat"><div class="slabel">Meta Faturamento</div><div class="sval">R$ 50.000</div></div>
+      <div class="stat"><div class="slabel">Horizonte</div><div class="sval">6 meses</div></div>
+      <div class="stat"><div class="slabel">Cenário Atual (Jun)</div><div class="sval">R$ 6.238</div></div>
+      <div class="stat accent"><div class="slabel">Gap a Fechar</div><div class="sval">R$ 43.762</div></div>
+    </div>
+  </div>
+
+  <!-- SHARE ATINGIDO -->
+  <div class="slide slide-pad">
+    <div class="head"><span class="lbl">Growth Model 01</span><span class="num">02.</span></div>
+    <h2 class="stitle">Share da Meta — Atual × Projetado</h2>
+    <div class="progress-row">
+      <div class="progress-donut" style="--pct:12.48%;">
+        <div class="progress-center"><div class="pbig">12,48%</div><div class="psmall">atual · até jun</div></div>
+      </div>
+      <div class="progress-donut" style="--pct:42.34%;">
+        <div class="progress-center"><div class="pbig">42,34%</div><div class="psmall">projetado · dez</div></div>
+      </div>
+      <div style="max-width:340px;">
+        <div class="ft" style="text-transform:uppercase;font-size:11px;font-weight:600;color:var(--forest);margin-bottom:8px;">Leitura do Growth Model 01 (sem otimizações)</div>
+        <div class="fd" style="font-size:12px;color:#3d3d34;">Até junho, a Anaera atingiu <b style="color:var(--forest);">12,48%</b> da meta de R$50.000. Projetando a média atual até dezembro (sem nenhuma ação nova), o modelo chega em <b style="color:var(--forest);">R$21.170,18 — 42,34% da meta</b>. Ou seja: mantendo o ritmo, ainda faltariam <b style="color:var(--coral);">R$28.829,82</b> pra bater o objetivo.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROJEÇÃO COMPLETA -->
+  <div class="slide slide-pad">
+    <div class="head"><span class="lbl">Abril → Dezembro</span><span class="num">03.</span></div>
+    <h2 class="stitle">Projeção Completa (Baseline)</h2>
+    <p style="font-size:11px;color:#4a4a42;margin:0 0 10px;">Linha sólida = dados reais (abr-jun) · Linha tracejada = projeção pela média (jul-dez) · Linha coral = meta</p>
+
+    <svg viewBox="0 0 900 300" style="width:100%;height:auto;font-family:'Poppins',sans-serif;">
+      <!-- goal line -->
+      <line x1="60" y1="41" x2="880" y2="41" stroke="var(--coral)" stroke-width="1.5" stroke-dasharray="5,4"/>
+      <text x="880" y="34" text-anchor="end" font-size="11" fill="var(--coral)" font-weight="600">Meta R$ 50.000</text>
+
+      <!-- baseline axis -->
+      <line x1="60" y1="250" x2="880" y2="250" stroke="var(--gray1)" stroke-width="1"/>
+
+      <!-- actual line (Abr-Jun) -->
+      <polyline points="60,237 162,232 264,224" fill="none" stroke="var(--forest)" stroke-width="2.5"/>
+      <!-- projected line (Jun-Dez) -->
+      <polyline points="264,224 366,215 468,206 570,196 672,185 774,174 876,161" fill="none" stroke="var(--forest)" stroke-width="2.5" stroke-dasharray="6,5" opacity="0.55"/>
+
+      <!-- points -->
+      <circle cx="60" cy="237" r="4" fill="var(--forest)"/>
+      <circle cx="264" cy="224" r="5" fill="var(--forest)"/>
+      <circle cx="876" cy="161" r="5" fill="#fff" stroke="var(--forest)" stroke-width="2.5"/>
+
+      <!-- value labels -->
+      <text x="60" y="222" text-anchor="middle" font-size="10.5" fill="var(--forest)" font-weight="600">R$3.118</text>
+      <text x="264" y="209" text-anchor="middle" font-size="10.5" fill="var(--forest)" font-weight="700">R$6.239 · hoje</text>
+      <text x="876" y="146" text-anchor="end" font-size="10.5" fill="var(--forest)" font-weight="700">R$21.170 · dez</text>
+
+      <!-- month labels -->
+      <text x="60" y="268" text-anchor="middle" font-size="10" fill="var(--gray2)">ABR</text>
+      <text x="162" y="268" text-anchor="middle" font-size="10" fill="var(--gray2)">MAI</text>
+      <text x="264" y="268" text-anchor="middle" font-size="10" fill="var(--gray2)">JUN</text>
+      <text x="366" y="268" text-anchor="middle" font-size="10" fill="var(--gray2)">JUL</text>
+      <text x="468" y="268" text-anchor="middle" font-size="10" fill="var(--gray2)">AGO</text>
+      <text x="570" y="268" text-anchor="middle" font-size="10" fill="var(--gray2)">SET</text>
+      <text x="672" y="268" text-anchor="middle" font-size="10" fill="var(--gray2)">OUT</text>
+      <text x="774" y="268" text-anchor="middle" font-size="10" fill="var(--gray2)">NOV</text>
+      <text x="876" y="268" text-anchor="middle" font-size="10" fill="var(--gray2)">DEZ</text>
+    </svg>
+
+    <div style="display:flex;gap:24px;font-size:11px;color:#3d3d34;margin:14px 0 26px;">
+      <div style="display:flex;align-items:center;gap:6px;"><span style="width:16px;height:2px;background:var(--forest);display:inline-block;"></span>Real (abr-jun)</div>
+      <div style="display:flex;align-items:center;gap:6px;"><span style="width:16px;height:2px;background:var(--forest);opacity:0.55;display:inline-block;border-top:2px dashed var(--forest);"></span>Projeção (jul-dez)</div>
+      <div style="display:flex;align-items:center;gap:6px;"><span style="width:16px;height:2px;border-top:2px dashed var(--coral);display:inline-block;"></span>Meta R$50.000</div>
+    </div>
+
+    <table class="mtable">
+      <tr><th>Indicador</th><th>Abr</th><th>Mai</th><th>Jun</th><th>Jul</th><th>Ago</th><th>Set</th><th>Out</th><th>Nov</th><th>Dez</th></tr>
+      <tr><td>Investimento (cum.)</td><td>937,27</td><td>1.897,03</td><td>2.784,96</td><td>3.054,96</td><td>3.580,86</td><td>4.322,13</td><td>4.654,52</td><td>5.367,71</td><td>5.783,33</td></tr>
+      <tr><td>Ativações (cum.)</td><td>24,0</td><td>33,0</td><td>53,5</td><td>71,9</td><td>92,9</td><td>116,6</td><td>141,0</td><td>167,3</td><td>195,6</td></tr>
+      <tr><td>Receita/ativação</td><td>129,91</td><td>129,58</td><td>116,67</td><td>115,91</td><td>112,77</td><td>111,52</td><td>110,08</td><td>109,15</td><td>108,25</td></tr>
+      <tr><td>Receita total (cum.)</td><td>3.117,67</td><td>4.275,79</td><td>6.238,97</td><td>8.335,90</td><td>10.477,26</td><td>13.002,01</td><td>15.516,41</td><td>18.255,49</td><td>21.170,18</td></tr>
+      <tr><td>Lucro</td><td>2.180,40</td><td>2.378,76</td><td>3.454,01</td><td>5.280,94</td><td>6.896,41</td><td>8.679,88</td><td>10.861,89</td><td>12.887,78</td><td>15.386,85</td></tr>
+    </table>
+    <footer class="slidefoot">Fonte: ANAERA GROWTH.xlsx, aba "Growth model 01" (cenário baseline, sem otimizações)</footer>
+  </div>
+
+  <!-- PARTICIPAÇÃO POR CANAL PROJETADA -->
+  <div class="slide slide-pad">
+    <div class="head"><span class="lbl">Growth Model 01 · Dezembro</span><span class="num">04.</span></div>
+    <h2 class="stitle">Participação por Canal — Projeção</h2>
+    <p style="font-size:11px;color:#4a4a42;margin:0 0 20px;">Soma da receita de cada alavanca, abril→dezembro, no cenário baseline (sem otimizações)</p>
+
+    <div class="donut-row" style="display:flex;align-items:center;gap:36px;margin-bottom:26px;">
+      <div style="position:relative;">
+        <div style="width:170px;height:170px;border-radius:50%;background:conic-gradient(
+          var(--forest) 0% 40.79%,
+          #5c7a4a 40.79% 73.72%,
+          #8fae6d 73.72% 92.09%,
+          #b0bd9b 92.09% 95.99%,
+          var(--coral) 95.99% 96.31%,
+          var(--gold) 96.31% 97.01%,
+          var(--gray2) 97.01% 100%
+        );"></div>
+        <div style="position:absolute;top:28px;left:28px;width:114px;height:114px;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;">
+          <div style="font-size:20px;font-weight:700;color:var(--forest);">41%</div>
+          <div style="font-size:8px;color:#4a4a42;max-width:80px;">Prospecção de Sócios</div>
+        </div>
+      </div>
+      <div style="font-size:11.5px;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:7px;"><span style="width:10px;height:10px;background:var(--forest);display:inline-block;"></span>Prospecção de Sócios — 40,79%</div>
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:7px;"><span style="width:10px;height:10px;background:#5c7a4a;display:inline-block;"></span>CRM – Retenção — 32,93%</div>
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:7px;"><span style="width:10px;height:10px;background:#8fae6d;display:inline-block;"></span>PDV com Parceiros — 18,37%</div>
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:7px;"><span style="width:10px;height:10px;background:#b0bd9b;display:inline-block;"></span>Influenciador — 3,90%</div>
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:7px;"><span style="width:10px;height:10px;background:var(--coral);display:inline-block;"></span>Mídia Paga — 0,32%</div>
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:7px;"><span style="width:10px;height:10px;background:var(--gold);display:inline-block;"></span>Orgânico Social — 0,70%</div>
+        <div style="display:flex;align-items:center;gap:8px;"><span style="width:10px;height:10px;background:var(--gray2);display:inline-block;"></span>MGM + Marketplace — 3,01%</div>
+      </div>
+    </div>
+
+    <div class="callout2"><b>Leitura:</b> mesmo sem nenhuma ação nova, a participação da <b>Retenção/CRM quase dobra</b> (18,52% → 32,93%) porque ela cresce junto com a base de clientes acumulada. Já a <b>Prospecção de Sócios cai proporcionalmente</b> (62,96% → 40,79%) — não porque piora, mas porque fica "parada" (5 sócios fixos) enquanto o resto do bolo cresce ao redor dela.</div>
+  </div>
+
+</div>
+
+
+<!-- ============ TAB 1.9 — OPORTUNIDADES E CRESCIMENTO ============ -->
+<div class="tab-content" id="tab-oportunidades">
+
+  <!-- COVER -->
+  <div class="slide hero">
+    <div class="imgcol"><img src="Logo/logo-anaera.png" alt="Anaera"></div>
+    <div class="textcol">
+      <div class="card">
+        <div class="kicker">Cópia de Growth Model 01</div>
+        <h1>Oportunidades e<br>Crescimento</h1>
+        <p>Identificar, priorizar (ICE) e combinar as alavancas certas pra fechar a meta de R$50.000.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- OPORTUNIDADES IDENTIFICADAS -->
+  <div class="slide slide-pad">
+    <div class="head"><span class="lbl">Simulação Isolada por Alavanca</span><span class="num">01.</span></div>
+    <h2 class="stitle">Oportunidades Identificadas</h2>
+
+    <div class="hbar-row">
+      <div class="hbar-label">Leads anteriores / Amostra grátis</div>
+      <div class="hbar-track"><div class="hbar-fill best" style="width:100%;"><span class="hbar-val">+R$ 8.620,00</span></div></div>
+    </div>
+    <div class="hbar-row">
+      <div class="hbar-label">Parceiros totais (PDV)</div>
+      <div class="hbar-track"><div class="hbar-fill" style="width:48.6%;"><span class="hbar-val">+R$ 4.189,00</span></div></div>
+    </div>
+    <div class="hbar-row">
+      <div class="hbar-label">Posts com link por influenciador</div>
+      <div class="hbar-track"><div class="hbar-fill" style="width:36.1%;"><span class="hbar-val">+R$ 3.111,53</span></div></div>
+    </div>
+    <div class="hbar-row">
+      <div class="hbar-label">Sessões por post (influenciador)</div>
+      <div class="hbar-track"><div class="hbar-fill" style="width:15.8%;"><span class="hbar-val">+R$ 1.365,00</span></div></div>
+    </div>
+    <div class="hbar-row">
+      <div class="hbar-label">Influenciadores totais</div>
+      <div class="hbar-track"><div class="hbar-fill" style="width:12.5%;"><span class="hbar-val">+R$ 1.073,49</span></div></div>
+    </div>
+
+    <table class="mtable" style="margin-top:30px;">
+      <tr><th>Alavanca</th><th>Melhoria Necessária</th><th>Faturamento Atual Projetado</th><th>Faturamento com Ações</th><th>Incremento</th></tr>
+      <tr><td>Influenciadores totais</td><td>3 - 5 influenciadores</td><td>R$ 21.170,00</td><td>R$ 22.243,49</td><td>R$ 1.073,49</td></tr>
+      <tr><td>Posts com link por influenciador</td><td>2,36 - 8 posts com link</td><td>R$ 21.170,00</td><td>R$ 24.281,53</td><td>R$ 3.111,53</td></tr>
+      <tr><td>Sessões por post (influenciador)</td><td>4 - 10 sessões por post</td><td>R$ 21.170,00</td><td>R$ 22.535,00</td><td>R$ 1.365,00</td></tr>
+      <tr><td>Parceiros totais (PDV)</td><td>2 - 4 parceiros</td><td>R$ 21.170,00</td><td>R$ 25.359,00</td><td>R$ 4.189,00</td></tr>
+      <tr><td>Leads anteriores amostra grátis</td><td>0 - 200</td><td>R$ 21.170,00</td><td>R$ 29.790,00</td><td>R$ 8.620,00</td></tr>
+    </table>
+    <p style="font-size:10.5px;color:#4a4a42;margin-top:10px;">Tabela reproduzida exatamente como está na planilha (aba "Cópia de Growth model 01"). Baseline de influenciadores confirmado com Gustavo: 2 → 4 (não 3 → 5 como consta na simulação original).</p>
+  </div>
+
+  <!-- ICE HEATMAP -->
+  <div class="slide slide-pad">
+    <div class="head"><span class="lbl">Priorização</span><span class="num">02.</span></div>
+    <h2 class="stitle">Metodologia ICE — Mapa de Calor</h2>
+    <table class="heatmap">
+      <tr><th>Alavanca</th><th class="center">Impacto</th><th class="center">Confiança</th><th class="center">Esforço</th><th class="center">Score</th><th class="center">Priorização</th></tr>
+      <tr>
+        <td class="lever">Posts com link por influenciador</td>
+        <td class="heat-35">3,5</td><td class="heat-40">4,0</td><td class="heat-25">2,5</td>
+        <td style="font-weight:800;color:var(--forest);">10</td>
+        <td><span class="tag-pill priority">Ação Prioritária</span></td>
+      </tr>
+      <tr>
+        <td class="lever">Influenciadores totais</td>
+        <td class="heat-15">1,5</td><td class="heat-50">5,0</td><td class="heat-25">2,5</td>
+        <td style="font-weight:800;color:var(--forest);">9</td>
+        <td><span class="tag-pill priority">Ação Prioritária</span></td>
+      </tr>
+      <tr>
+        <td class="lever">Leads anteriores / Amostra grátis</td>
+        <td class="heat-50">5,0</td><td class="heat-25">2,5</td><td class="heat-15">1,5</td>
+        <td style="font-weight:800;color:var(--forest);">9</td>
+        <td><span class="tag-pill priority">Ação Prioritária</span></td>
+      </tr>
+      <tr>
+        <td class="lever">Sessões por post (influenciador)</td>
+        <td class="heat-15">1,5</td><td class="heat-20">2,0</td><td class="heat-45">4,5</td>
+        <td style="font-weight:800;color:var(--forest);">8</td>
+        <td><span class="tag-pill necessary">Ação Necessária</span></td>
+      </tr>
+      <tr>
+        <td class="lever">Parceiros totais (PDV)</td>
+        <td class="heat-45">4,5</td><td class="heat-20">2,0</td><td class="heat-15">1,5</td>
+        <td style="font-weight:800;color:var(--forest);">8</td>
+        <td><span class="tag-pill necessary">Ação Necessária</span></td>
+      </tr>
+    </table>
+    <p style="font-size:10.5px;color:#4a4a42;margin-top:14px;">Escala de 1 a 5 por critério. Quanto mais escuro, maior a nota. Score = Impacto + Confiança + Esforço · ≥9 = Prioritária · 8 = Necessária.</p>
+  </div>
+
+  <!-- COMBINAÇÃO DAS ALAVANCAS -->
+  <div class="slide slide-pad">
+    <div class="head"><span class="lbl">Prioritárias + Secundárias</span><span class="num">03.</span></div>
+    <h2 class="stitle">Combinação das Alavancas</h2>
+    <div class="bars-wrap" style="height:220px;">
+      <div class="goal-line" style="bottom:98.3%;"><span class="goal-label">Meta R$ 50.000</span></div>
+      <div class="bar-col">
+        <div class="bar-value">R$ 21.170</div>
+        <div class="bar" style="height:41.6%;"></div>
+        <div class="bar-label">Antes (baseline)</div>
+      </div>
+      <div class="bar-col">
+        <div class="bar-value">R$ 50.848</div>
+        <div class="bar best" style="height:100%;"></div>
+        <div class="bar-label">Combinação de Ações</div>
+      </div>
+    </div>
+    <div class="callout2" style="margin-top:10px;"><b>Incremento da combinação: +R$ 29.677,69</b> — combinando todas as alavancas prioritárias e necessárias (não a soma linear das simulações isoladas, que seria só R$18.359 — a combinação gera <b>+R$11.320 de efeito sinergia</b> por causa do crescimento da base ativa alimentando MGM e CRM). Investimento sobe de R$5.783 para R$18.535, e o resultado <b>ultrapassa a meta em R$847,87</b>.</div>
+    <footer class="slidefoot">Fonte: ANAERA GROWTH.xlsx, aba "Cópia de Growth model 01" e "Overview"</footer>
+  </div>
+
+</div>
+
+
+<!-- ============ TAB 2 — PLANEJAMENTO DE GROWTH ============ -->
+<div class="tab-content" id="tab-growth">
+
+  <!-- COVER -->
+  <div class="slide hero">
+    <div class="imgcol"><img src="Logo/logo-anaera.png" alt="Anaera"></div>
+    <div class="textcol">
+      <div class="card">
+        <div class="kicker">Growth Strategy · Jul—Dez 2026</div>
+        <h1>Planejamento<br>de Growth</h1>
+        <p>Da concentração em 1 canal a um ecossistema de 5 alavancas priorizadas. "Cuidado que não pesa."</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1. SUMÁRIO EXECUTIVO -->
+  <div class="slide slide-pad">
+    <div class="head"><span class="lbl">Pyramid Principle</span><span class="num">01.</span></div>
+    <h2 class="stitle">Sumário Executivo</h2>
+    <div class="callout2"><b>Recomendação central:</b> a Anaera bate a meta de R$ 50.000 acumulados até dezembro se priorizar cinco alavancas específicas — mantendo Prospecção de Sócios e Retenção/Clube ANA como fundação intocável.</div>
+    <div class="stat-row c4">
+      <div class="stat"><div class="slabel">Meta</div><div class="sval">R$ 50k</div></div>
+      <div class="stat"><div class="slabel">Cenário Atual</div><div class="sval">R$ 6,2k</div></div>
+      <div class="stat"><div class="slabel">Gap a Fechar</div><div class="sval">R$ 43,8k</div></div>
+      <div class="stat accent"><div class="slabel">Cenário Excelente</div><div class="sval">R$ 50,8k</div></div>
+    </div>
+
+    <div class="bars-wrap" style="height:130px;margin:30px 30px 40px;">
+      <div class="goal-line" style="bottom:98.3%;"><span class="goal-label">Meta R$ 50.000</span></div>
+      <div class="bar-col"><div class="bar-value">R$ 21.170</div><div class="bar" style="height:41.6%;"></div><div class="bar-label">Se nada mudar</div></div>
+      <div class="bar-col"><div class="bar-value">R$ 50.848</div><div class="bar best" style="height:100%;"></div><div class="bar-label">Com o plano</div></div>
+    </div>
+
+    <div class="ilist">
+      <div class="irow"><div class="inum">01</div><div class="itxt">No piloto automático, sem ação, a Anaera fecha o ano em <b>R$ 21.170</b> (42% da meta) — déficit de R$ 28.830.</div></div>
+      <div class="irow"><div class="inum">02</div><div class="itxt">A alavanca de maior retorno não é a mais óbvia: <b>amostra grátis</b> supera a mídia paga, descontinuada por não converter no ciclo mensal.</div></div>
+      <div class="irow"><div class="inum">03</div><div class="itxt">Combinar as alavancas prioritárias gera <b>sinergia de +R$ 11.320</b> além da soma linear das partes.</div></div>
+      <div class="irow"><div class="inum">04</div><div class="itxt">Cada R$1 investido a mais gera <b>R$ 2,33</b> em receita incremental — o plano se paga dentro do próprio horizonte de 6 meses.</div></div>
+    </div>
+  </div>
+
+  <!-- 2. OBJETIVOS -->
+  <div class="slide slide-pad">
+    <div class="head"><span class="lbl">Metas</span><span class="num">02.</span></div>
+    <h2 class="stitle">Objetivos e Metas</h2>
+    <div class="progress-row" style="margin-top:0;">
+      <div class="progress-donut" style="--pct:12.48%;">
+        <div class="progress-center"><div class="pbig">12,48%</div><div class="psmall">da meta hoje</div></div>
+      </div>
+      <div class="stat-row" style="flex:1; grid-template-columns:repeat(3,1fr);">
+        <div class="stat"><div class="slabel">Meta Faturamento</div><div class="sval">R$ 50.000</div></div>
+        <div class="stat"><div class="slabel">Horizonte</div><div class="sval">6 meses</div></div>
+        <div class="stat accent"><div class="slabel">Gap a Fechar</div><div class="sval">R$ 43.762</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. ECOSSISTEMA DE ALAVANCAS -->
+  <div class="slide slide-pad">
+    <div class="head"><span class="lbl">Growth Levers</span><span class="num">03.</span></div>
+    <h2 class="stitle">Ecossistema de Alavancas</h2>
+    <h3 class="ssub">Atual</h3>
+    <div class="eco-wrap">
+      <div class="eco-levers">
+        <div class="eco-box">Prosp. Sócios</div><div class="eco-box">Orgânico Social</div><div class="eco-box">Influência</div>
+        <div class="eco-box">PDV Parceiros</div><div class="eco-box">MGM</div><div class="eco-box">Marketplace</div>
+        <div class="eco-box">Mídia Paga</div>
+      </div>
+      <div class="eco-arrow">→</div>
+      <div class="eco-conv">Ambiente de<br>Conversão</div>
+      <div class="eco-arrow">←</div>
+      <div class="eco-crm">CRM / Clube ANA<br>retenção</div>
+    </div>
+    <h3 class="ssub">Proposto (antes × depois)</h3>
+    <div class="eco-wrap">
+      <div class="eco-levers">
+        <div class="eco-box">Prosp. Sócios</div><div class="eco-box">Orgânico Social</div><div class="eco-box">Influência</div>
+        <div class="eco-box">PDV Parceiros</div><div class="eco-box">MGM</div><div class="eco-box">Marketplace</div>
+        <div class="eco-box new">Amostra Grátis</div><div class="eco-box out">Mídia Paga</div>
+      </div>
+      <div class="eco-arrow">→</div>
+      <div class="eco-conv">Ambiente de<br>Conversão</div>
+      <div class="eco-arrow">←</div>
+      <div class="eco-crm new">Clube ANA<br>retenção</div>
+    </div>
+    <p style="font-size:11.5px;color:#3d3d34;margin-top:18px;">Mídia Paga sai (não converte no ciclo) · Entra Amostra Grátis · Clube ANA fortalecido (ativo agosto)</p>
+  </div>
+
+  <!-- 4. DESAFIOS -->
+  <div class="slide slide-pad">
+    <div class="head"><span class="lbl">Diagnóstico MECE</span><span class="num">04.</span></div>
+    <h2 class="stitle">Principais Desafios</h2>
+    <div class="feat-grid c4">
+      <div class="feat"><div class="ft">Aquisição concentrada</div><div class="fd">Prospecção de Sócios = 63%; Mídia Paga com CVR &lt;1%; Marketplace parado.</div></div>
+      <div class="feat"><div class="ft">Conversão baixa</div><div class="fd">Queda acentuada sessão→carrinho na maioria dos canais pagos/orgânicos.</div></div>
+      <div class="feat"><div class="ft">Mix subexplorado</div><div class="fd">Ticket individual R$54-63 vs. Kit Plena R$225.</div></div>
+      <div class="feat"><div class="ft">Retenção instável</div><div class="fd">Recompra oscila 6-18% ao mês; Clube ANA é a aposta.</div></div>
+    </div>
+  </div>
+
+  <!-- 5. PILAR 1 -->
+  <div class="slide slide-pad" style="border-top:6px solid var(--coral);">
+    <div class="head"><span class="lbl">Pilar 01 · Amostra Grátis</span><span class="num">05.</span></div>
+    <h2 class="stitle">Ativar Alavanca de Amostra Grátis</h2>
+    <div class="callout2">Leads/amostras represadas não geravam receita nem eram tratadas como funil. Ativo a partir de agosto. <b>Impacto: +R$ 8.620</b> (maior incremento isolado do plano).</div>
+    <div class="flow-caption">Início de Julho → 30 dias → Início de Agosto</div>
+    <div class="process-grid c3">
+      <div class="proc"><span class="dot"></span><div class="pn">Etapa 01</div><div class="pt">Cotação</div><div class="pd">Cotar preços de frascos e produção</div></div>
+      <div class="proc"><span class="dot"></span><div class="pn">Etapa 02</div><div class="pt">Produção &amp; Mapeamento</div><ul><li>Verificar lead time</li><li>Mapear mercado local</li><li>Criar cartão de amostra</li><li>Definir produtos</li></ul></div>
+      <div class="proc"><span class="dot"></span><div class="pn">Etapa 03</div><div class="pt">Abordagens</div><div class="pd">Início das abordagens comerciais</div></div>
+    </div>
+  </div>
+
+  <!-- 6. PILAR 2 -->
+  <div class="slide slide-pad" style="border-top:6px solid var(--gold);">
+    <div class="head"><span class="lbl">Pilar 02 · Parceiros de Confiança</span><span class="num">06.</span></div>
+    <h2 class="stitle">Escalar Parceiros de Confiança</h2>
+    <div class="callout2">Influenciador e PDV têm ICE ≥ 8. PDV 2→4 parceiros; Influenciadores 2→4, com 8 posts/mês cada. <b>Impacto: +R$ 8.373,75</b> combinado.</div>
+
+    <div class="flow-caption">Parceiros de Vendas (PDV) — Início de Agosto → 30 dias → Final de Agosto</div>
+    <div class="process-grid c4">
+      <div class="proc"><span class="dot"></span><div class="pn">01</div><div class="pt">Material</div><div class="pd">Criar apresentação da marca</div></div>
+      <div class="proc"><span class="dot"></span><div class="pn">02</div><div class="pt">Mapeamento</div><div class="pd">Mapear parceiros, discutir preços</div></div>
+      <div class="proc"><span class="dot"></span><div class="pn">03</div><div class="pt">Filtro</div><div class="pd">Filtrar em equipe, marcar reunião</div></div>
+      <div class="proc"><span class="dot"></span><div class="pn">04</div><div class="pt">Fechamento</div><div class="pd">Fechar parceria</div></div>
+    </div>
+
+    <div class="flow-caption">Prospecção de novos influenciadores — Início de Julho → 15 dias → Meio de Julho</div>
+    <div class="process-grid c4">
+      <div class="proc"><span class="dot"></span><div class="pn">01</div><div class="pt">Material</div><div class="pd">Criar material para filtrar</div></div>
+      <div class="proc"><span class="dot"></span><div class="pn">02</div><div class="pt">Contato</div><div class="pd">Explicar marca, pedir mídia kit</div></div>
+      <div class="proc"><span class="dot"></span><div class="pn">03</div><div class="pt">Análise</div><div class="pd">Analisar material, agendar reunião</div></div>
+      <div class="proc"><span class="dot"></span><div class="pn">04</div><div class="pt">Fechamento</div><div class="pd">Fechar parceria</div></div>
+    </div>
+
+    <div class="flow-caption">Frequência de posts (atuais) — Início de Julho → Contínuo</div>
+    <div class="process-grid c4">
+      <div class="proc"><span class="dot"></span><div class="pn">01</div><div class="pt">Contato</div><div class="pd">Agendar reunião, nova proposta</div></div>
+      <div class="proc"><span class="dot"></span><div class="pn">02</div><div class="pt">Reunião</div><div class="pd">2 posts/semana + 10% venda + Clube Ana</div></div>
+      <div class="proc"><span class="dot"></span><div class="pn">03</div><div class="pt">Contrato</div><div class="pd">Advogado, assinatura, cronograma</div></div>
+      <div class="proc"><span class="dot"></span><div class="pn">04</div><div class="pt">Acompanhamento</div><div class="pd">Verificar cumprimento dos acordos</div></div>
+    </div>
+    <p style="font-size:11px;color:#4a4a42;margin-top:20px;">Editoria de conteúdo (produção orgânica): a definir.</p>
+  </div>
+
+  <!-- 7. PILAR 3 -->
+  <div class="slide slide-pad" style="border-top:6px solid var(--sage);">
+    <div class="head"><span class="lbl">Pilar 03 · Fundação</span><span class="num">07.</span></div>
+    <h2 class="stitle">Proteger a Fundação</h2>
+    <div class="callout2">Prospecção de Sócios e Retenção não são otimizáveis no curto prazo — são a base que sustenta tudo. Orgânico Social é validação de marca. <b>Sustenta R$ 21.170 de base.</b></div>
+
+    <div class="flow-caption">Prospecção de Sócios — Início de Julho → Contínuo</div>
+    <div class="process-grid c3">
+      <div class="proc"><span class="dot"></span><div class="pn">01</div><div class="pt">Planilha</div><div class="pd">Compradores próximos, abordar todo dia</div></div>
+      <div class="proc"><span class="dot"></span><div class="pn">02</div><div class="pt">Follow-up</div><div class="pd">Fazer follow-up</div></div>
+      <div class="proc"><span class="dot"></span><div class="pn">03</div><div class="pt">Apresentação</div><div class="pd">Apresentar planilha individual semanal</div></div>
+    </div>
+
+    <div class="flow-caption">Retenção — réguas de comunicação (CRM) — Início de Julho → Contínuo</div>
+    <div class="process-grid c3">
+      <div class="proc"><span class="dot"></span><div class="pn">01</div><div class="pt">Réguas</div><div class="pd">Criar documento com réguas de comunicação</div></div>
+      <div class="proc"><span class="dot"></span><div class="pn">02</div><div class="pt">Segmentação</div><div class="pd">Separar bases, copys e cadência</div></div>
+      <div class="proc"><span class="dot"></span><div class="pn">03</div><div class="pt">Disparo</div><div class="pd">Mandar mensagens (disparo ou manual)</div></div>
+    </div>
+
+    <div class="flow-caption">Retenção Clube Ana — Início de Julho → Início de Agosto</div>
+    <div class="process-grid c3">
+      <div class="proc"><span class="dot"></span><div class="pn">01</div><div class="pt">Proposta</div><div class="pd">Planejar proposta de valor do Clube Ana</div></div>
+      <div class="proc"><span class="dot"></span><div class="pn">02</div><div class="pt">Convite</div><div class="pd">Adicionar clientes ao grupo WhatsApp</div></div>
+      <div class="proc"><span class="dot"></span><div class="pn">03</div><div class="pt">Conteúdo</div><div class="pd">Posts blog, promoções, sorteios, dicas</div></div>
+    </div>
+
+    <div class="flow-caption">Orgânico Social — Início de Julho → Contínuo</div>
+    <div class="process-grid c3">
+      <div class="proc"><span class="dot"></span><div class="pn">01</div><div class="pt">Planejamento</div><div class="pd">Planejar mês</div></div>
+      <div class="proc"><span class="dot"></span><div class="pn">02</div><div class="pt">Layout</div><div class="pd">Layoutar semanalmente, cronograma influenciadoras</div></div>
+      <div class="proc"><span class="dot"></span><div class="pn">03</div><div class="pt">Publicação</div><div class="pd">Publicar</div></div>
+    </div>
+  </div>
+
+  <!-- 8. PROJEÇÕES -->
+  <div class="slide slide-pad">
+    <div class="head"><span class="lbl">3 Cenários</span><span class="num">08.</span></div>
+    <h2 class="stitle">Projeções de Ganho</h2>
+    <p style="font-size:12px;color:#3d3d34;margin-bottom:20px;">Forecast ponderado por probabilidade (confiança ICE de cada alavanca aplicada ao incremento isolado).</p>
+    <div class="scen-row">
+      <div class="scen"><div class="stag">Moderado</div><div class="sval2">R$ 24.703</div><div class="sdiff">-R$ 25.297 vs meta</div></div>
+      <div class="scen"><div class="stag">Bom</div><div class="sval2">R$ 31.264</div><div class="sdiff">-R$ 18.736 vs meta</div></div>
+      <div class="scen best"><div class="stag">Excelente</div><div class="sval2">R$ 50.848</div><div class="sdiff">+R$ 848 — bate a meta</div></div>
+    </div>
+    <h3 class="ssub">Incremento isolado por alavanca</h3>
+    <table class="mtable">
+      <tr><th>Alavanca</th><th>Melhoria</th><th>Incremento</th><th>Confiança</th></tr>
+      <tr><td>Amostra grátis</td><td>0 → 200</td><td>R$ 8.620,00</td><td>50%</td></tr>
+      <tr><td>Parceiros PDV</td><td>2 → 4</td><td>R$ 4.189,00</td><td>40%</td></tr>
+      <tr><td>Posts com link</td><td>2,36 → 8</td><td>R$ 3.111,53</td><td>80%</td></tr>
+      <tr><td>Sessões por post</td><td>4 → 10</td><td>R$ 1.365,00</td><td>40%</td></tr>
+      <tr><td>Influenciadores</td><td>2 → 4</td><td>R$ 1.073,49</td><td>100%</td></tr>
+    </table>
+  </div>
+
+  <!-- 9. PLANO DE AÇÃO -->
+  <div class="slide slide-pad">
+    <div class="head"><span class="lbl">Priorização</span><span class="num">09.</span></div>
+    <h2 class="stitle">Plano de Ação (ICE)</h2>
+    <table class="mtable">
+      <tr><th>Iniciativa</th><th>Impacto</th><th>Confiança</th><th>Esforço</th><th>Score</th><th>Status</th></tr>
+      <tr><td>Posts com link</td><td>3,5</td><td>4,0</td><td>2,5</td><td>10</td><td><span class="tag-pill priority">Prioritária</span></td></tr>
+      <tr><td>Influenciadores (2→4)</td><td>1,5</td><td>5,0</td><td>2,5</td><td>9</td><td><span class="tag-pill priority">Prioritária</span></td></tr>
+      <tr><td>Amostra grátis (0→200)</td><td>5,0</td><td>2,5</td><td>1,5</td><td>9</td><td><span class="tag-pill priority">Prioritária</span></td></tr>
+      <tr><td>Sessões por post</td><td>1,5</td><td>2,0</td><td>4,5</td><td>8</td><td><span class="tag-pill necessary">Necessária</span></td></tr>
+      <tr><td>Parceiros PDV (2→4)</td><td>4,5</td><td>2,0</td><td>1,5</td><td>8</td><td><span class="tag-pill necessary">Necessária</span></td></tr>
+      <tr><td>Prospecção de Sócios</td><td>—</td><td>—</td><td>—</td><td>—</td><td><span class="tag-pill foundation">Fundação</span></td></tr>
+      <tr><td>Retenção / Clube ANA</td><td>—</td><td>—</td><td>—</td><td>—</td><td><span class="tag-pill foundation">Fundação</span></td></tr>
+      <tr><td>Orgânico Social</td><td>—</td><td>—</td><td>—</td><td>—</td><td><span class="tag-pill foundation">Validação</span></td></tr>
+      <tr><td>Mídia Paga</td><td>—</td><td>—</td><td>—</td><td>—</td><td><span class="tag-pill stopped">Descontinuada</span></td></tr>
+    </table>
+  </div>
+
+  <!-- 10. TIMELINE + RACI -->
+  <div class="slide slide-pad">
+    <div class="head"><span class="lbl">Execução</span><span class="num">10.</span></div>
+    <h2 class="stitle">Timeline + RACI</h2>
+    <div class="feat-grid c3">
+      <div class="feat"><div class="ft">Julho — Estruturação</div><div class="fd">Descontinuar Mídia Paga · cotar amostra · Vitor finaliza CRM · prospecção influenciadores (15d) · Sócios/Retenção contínuos.</div></div>
+      <div class="feat"><div class="ft">Agosto — Lançamento</div><div class="fd">Amostra Grátis + Clube ANA ativos · expansão PDV (2→4, 30 dias).</div></div>
+      <div class="feat"><div class="ft">Set-Dez — Escala</div><div class="fd">Acompanhar conversão · ajustar oferta · consolidar recompra.</div></div>
+    </div>
+    <table class="mtable" style="margin-top:30px;">
+      <tr><th>Atividade</th><th>Responsible</th><th>Accountable</th><th>Quando</th></tr>
+      <tr><td>Amostra grátis</td><td>Juliana</td><td>Gustavo</td><td>Jul → Ago</td></tr>
+      <tr><td>Ferramenta de CRM</td><td>Vitor</td><td>Gustavo</td><td>Julho</td></tr>
+      <tr><td>Prospecção influenciadores</td><td>Equipe toda</td><td>Gustavo</td><td>Jul, 15 dias</td></tr>
+      <tr><td>Frequência de posts</td><td>Equipe toda</td><td>Gustavo</td><td>Jul, contínuo</td></tr>
+      <tr><td>Parceiros PDV</td><td>Equipe toda</td><td>Gustavo</td><td>Ago, 30 dias</td></tr>
+      <tr><td>Prospecção de Sócios</td><td>Todos os sócios</td><td>Gustavo</td><td>Jul, contínuo</td></tr>
+      <tr><td>Retenção CRM</td><td>Juliana, Vitor</td><td>Gustavo</td><td>Jul, contínuo</td></tr>
+      <tr><td>Retenção Clube Ana</td><td>Juliana, Vitor, Fernando</td><td>Gustavo</td><td>Jul → Ago</td></tr>
+      <tr><td>Produção orgânica</td><td>Gustavo, João, Luciano</td><td>Gustavo</td><td>Jul, contínuo</td></tr>
+    </table>
+  </div>
+
+  <!-- 11. RISCOS -->
+  <div class="slide slide-pad">
+    <div class="head"><span class="lbl">Mitigações</span><span class="num">11.</span></div>
+    <h2 class="stitle">Riscos e Mitigações</h2>
+
+    <div class="risk-wrap">
+      <div class="risk-matrix-box">
+        <div class="risk-matrix">
+          <div class="risk-dot" style="left:40%;bottom:49%;">1</div>
+          <div class="risk-dot" style="left:50%;bottom:95%;">2</div>
+          <div class="risk-dot" style="left:80%;bottom:85%;">3</div>
+          <div class="risk-axis-x">Probabilidade →</div>
+          <div class="risk-axis-y">Impacto →</div>
+        </div>
+      </div>
+      <div class="risk-legend">
+        <div class="risk-item">
+          <div class="risk-num">1</div>
+          <div><div class="rt">PDV não performa como esperado</div><div class="rd">Probabilidade média (confiança ICE 40%) · Perde R$4.189 do incremento. <b style="color:var(--forest);">Mitigação:</b> testar com os 2 parceiros atuais antes de expandir para 4.</div></div>
+        </div>
+        <div class="risk-item">
+          <div class="risk-num">2</div>
+          <div><div class="rt">Conversão de amostra grátis abaixo do esperado</div><div class="rd">Probabilidade média (confiança ICE 50%) · Perde a maior alavanca do plano (R$8.620). <b style="color:var(--forest);">Mitigação:</b> validar script de follow-up comercial/CRM antes de escalar o volume.</div></div>
+        </div>
+        <div class="risk-item">
+          <div class="risk-num">3</div>
+          <div><div class="rt">Dependência de Prospecção de Sócios (63% da receita hoje)</div><div class="rd">Probabilidade alta se algo quebrar nesse canal · Risco estrutural. <b style="color:var(--forest);">Mitigação:</b> este próprio plano já diversifica a base.</div></div>
+        </div>
+      </div>
+    </div>
+    <footer class="slidefoot">Fontes: Notion "Informações da marca e negócio" · ANAERA GROWTH.xlsx · Diagramas fornecidos por Gustavo</footer>
+  </div>
+
+</div>
+
+<script>
+  function showTab(name){
+    ['marca','info','engrenagem','modelagem','oportunidades','growth'].forEach(function(n){
+      document.getElementById('tab-'+n).classList.toggle('active', n===name);
+      document.getElementById('btn-'+n).classList.toggle('active', n===name);
+    });
+    window.scrollTo(0,0);
+  }
+</script>
+
+</body>
+</html>
