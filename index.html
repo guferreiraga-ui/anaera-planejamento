@@ -361,6 +361,61 @@
   .bm-closing .bm-serif{ font-size:36px; font-weight:600; margin:20px 0; }
   .bm-closing .bm-pillars{ font-family:'Poppins',sans-serif; font-size:11px; letter-spacing:2px; text-transform:uppercase; color:var(--sage); margin-top:20px; }
 
+  /* ============================================================ */
+  /* ===== TAB "ESTRATÉGIA DE PRODUÇÃO DE CONTEÚDO" — Unbound ==== */
+  /* ============================================================ */
+
+  /* Jornada (Bumerangue, parcial até Conversão) */
+  .journey-wrap{ display:flex; align-items:flex-start; gap:0; margin:10px 0 8px; }
+  .journey-stage{ flex:1; display:flex; flex-direction:column; align-items:center; position:relative; padding:0 10px; }
+  .journey-connector{ position:absolute; top:60px; left:-50%; width:100%; height:2px; background:var(--gray1); z-index:0; }
+  .journey-stage:first-child .journey-connector{ display:none; }
+  .journey-circle{ width:120px; height:120px; border-radius:50%; background:var(--coral); color:#fff; display:flex; align-items:center; justify-content:center; text-align:center; font-family:'Poppins',sans-serif; font-size:13px; font-weight:700; letter-spacing:0.2px; text-transform:uppercase; line-height:1.3; position:relative; z-index:1; box-shadow:0 6px 16px rgba(225,53,61,0.25); padding:8px; }
+  .journey-editorias{ margin-top:18px; width:100%; }
+  .journey-edcard{ background:#faf8f3; border:1px solid var(--gray1); border-left:3px solid var(--forest); padding:10px 12px; margin-bottom:8px; }
+  .journey-edcard .je-name{ font-family:'Poppins',sans-serif; font-size:12px; font-weight:700; color:var(--ink); }
+  .journey-edcard .je-type{ font-family:'Poppins',sans-serif; font-size:9px; letter-spacing:1px; text-transform:uppercase; color:var(--coral); font-weight:700; margin-top:2px; }
+
+  /* Calendário transmídia (flight) */
+  .flight-box{ margin-top:20px; }
+  .flight-title{ background:var(--forest); color:#fff; text-align:center; padding:16px 20px; font-family:'Poppins',sans-serif; font-size:14px; font-weight:700; letter-spacing:1px; text-transform:uppercase; }
+  .flight-theme{ background:var(--coral); color:#fff; text-align:center; padding:10px 20px; font-family:'Poppins',sans-serif; font-size:12px; font-weight:700; letter-spacing:1px; text-transform:uppercase; }
+  .flight-message{ background:var(--cream); border-left:3px solid var(--coral); padding:16px 24px; font-family:'Playfair Display',serif; font-style:italic; font-size:15.5px; color:var(--ink); text-align:center; line-height:1.5; }
+  .flight-stages{ display:flex; gap:4px; margin-top:4px; }
+  .flight-stage-seg{ background:var(--sage); color:var(--forest); text-align:center; padding:10px 6px; font-family:'Poppins',sans-serif; font-size:10px; font-weight:700; letter-spacing:0.8px; text-transform:uppercase; }
+  .flight-creatives{ display:flex; flex-wrap:wrap; gap:8px; margin-top:4px; align-items:stretch; }
+  .flight-creative{ background:#fff; border:1px solid var(--gray1); border-top:3px solid var(--coral); padding:12px 10px; flex:1 1 170px; }
+  .flight-creative.st-descoberta{ border-top-color:var(--forest); }
+  .flight-creative.st-consideracao{ border-top-color:var(--gold); }
+  .flight-creative.st-conversao{ border-top-color:var(--coral); }
+  .flight-creative .fc-num{ display:inline-block; background:var(--coral); color:#fff; font-size:10px; font-weight:700; width:20px; height:20px; border-radius:50%; text-align:center; line-height:20px; margin-bottom:8px; font-family:'Poppins',sans-serif; }
+  .flight-creative.st-descoberta .fc-num{ background:var(--forest); }
+  .flight-creative.st-consideracao .fc-num{ background:var(--gold); }
+  .flight-creative .fc-day{ font-family:'Poppins',sans-serif; font-size:9px; letter-spacing:0.5px; text-transform:uppercase; color:var(--gray2); font-weight:700; margin-bottom:6px; }
+  .flight-creative .fc-title{ font-family:'Poppins',sans-serif; font-size:11.5px; line-height:1.4; color:var(--ink); font-weight:500; margin-bottom:6px; }
+  .flight-creative .fc-ed{ font-family:'Poppins',sans-serif; font-size:9px; letter-spacing:0.5px; text-transform:uppercase; color:var(--gray2); font-weight:600; }
+  .flight-creative .fc-influ{ font-family:'Poppins',sans-serif; font-size:11.5px; font-weight:700; color:var(--forest); margin-bottom:8px; }
+  .flight-creative .fc-piece{ font-family:'Poppins',sans-serif; font-size:11px; line-height:1.4; color:var(--ink); font-weight:500; margin-bottom:8px; }
+  .flight-creative .fc-tag{ display:inline-block; background:var(--gold); color:#fff; font-size:8px; font-weight:700; letter-spacing:0.5px; text-transform:uppercase; padding:2px 6px; margin-bottom:4px; }
+  .flight-creative .fc-tag.tag-story{ background:var(--gray2); }
+  .flight-creative .fc-tag.tag-selo{ background:var(--forest); margin-left:6px; }
+  .flight-week-label{ font-family:'Poppins',sans-serif; font-size:11px; font-weight:700; letter-spacing:1px; text-transform:uppercase; color:var(--forest); margin:14px 0 4px; }
+
+  /* Universo da Marca (diagrama de círculos concêntricos) */
+  .universo-wrap{ display:grid; grid-template-columns:1fr 260px 1fr; align-items:start; gap:20px 36px; margin:20px 0 10px; }
+  .universo-left, .universo-right{ display:flex; flex-direction:column; gap:30px; padding-top:6px; }
+  .universo-left{ text-align:right; }
+  .universo-center{ display:flex; justify-content:center; align-items:center; }
+  .universo-block h4{ margin:0 0 8px; font-family:'Poppins',sans-serif; font-size:10px; text-transform:uppercase; letter-spacing:1px; color:var(--forest); font-weight:700; }
+  .universo-block p{ margin:0; font-family:'Poppins',sans-serif; font-size:12px; color:#4a4a42; line-height:1.65; }
+  .universo-circle-outer{ width:260px; height:260px; border-radius:50%; border:1.5px solid var(--gray1); display:flex; align-items:center; justify-content:center; }
+  .universo-circle-inner{ width:158px; height:158px; border-radius:50%; border:1.5px solid var(--ink); display:flex; align-items:center; justify-content:center; text-align:center; padding:14px; }
+  .universo-circle-inner .uc-label{ font-family:'Poppins',sans-serif; font-size:9.5px; font-weight:700; text-transform:uppercase; letter-spacing:1px; color:var(--coral); margin-bottom:8px; }
+  .universo-circle-inner .uc-text{ font-family:'Playfair Display',serif; font-style:italic; font-size:14px; color:var(--ink); line-height:1.35; }
+  .flight-legend{ display:flex; gap:24px; margin-top:16px; font-family:'Poppins',sans-serif; font-size:10.5px; color:#4a4a42; }
+  .flight-legend .fl-item{ display:flex; align-items:center; gap:8px; }
+  .flight-legend .fl-swatch{ width:14px; height:14px; flex-shrink:0; }
+
   @media print{
     body{ background:#fff; }
     .tabbar{ display:none; }
@@ -379,6 +434,7 @@
   <button class="tab-btn" id="btn-modelagem" onclick="showTab('modelagem')">Modelagem &amp; Projeção</button>
   <button class="tab-btn" id="btn-oportunidades" onclick="showTab('oportunidades')">Oportunidades e Crescimento</button>
   <button class="tab-btn" id="btn-growth" onclick="showTab('growth')">Planejamento de Growth</button>
+  <button class="tab-btn" id="btn-conteudo" onclick="showTab('conteudo')">Estratégia de Produção de Conteúdo</button>
 </div>
 
 <!-- ============ TAB 0 — PLANEJAMENTO DE MARCA ============ -->
@@ -1607,9 +1663,108 @@
 
 </div>
 
+<!-- ============ TAB — ESTRATÉGIA DE PRODUÇÃO DE CONTEÚDO ============ -->
+<div class="tab-content" id="tab-conteudo">
+
+  <div class="slide slide-pad">
+    <div class="head"><span class="lbl">Estratégia de Produção de Conteúdo</span><span class="num">Unbound Mkt · Rafael Kiso</span></div>
+    <h2 class="stitle">Jornada do Cliente<br>até a Conversão</h2>
+    <p style="font-family:'Poppins',sans-serif;font-size:13.5px;color:#4a4a42;max-width:640px;line-height:1.6;margin:-18px 0 30px;">Primeira versão: as três etapas iniciais da jornada Bumerangue (Unbound Marketing), com as editorias que já rodam no Instagram da Anaera mapeadas a cada estágio. Experiência Própria e Experiência Compartilhada entram numa próxima versão.</p>
+
+    <div class="journey-wrap">
+      <div class="journey-stage">
+        <div class="journey-circle">Descoberta</div>
+        <div class="journey-editorias">
+          <div class="journey-edcard"><div class="je-name">Cabelo em Pauta</div><div class="je-type">Help · 2x/semana</div></div>
+        </div>
+      </div>
+      <div class="journey-stage">
+        <div class="journey-connector"></div>
+        <div class="journey-circle">Consideração</div>
+        <div class="journey-editorias">
+          <div class="journey-edcard"><div class="je-name">Anaera Saúde</div><div class="je-type">Hub · Juliana Oriani · Feed + Story</div></div>
+          <div class="journey-edcard"><div class="je-name">De Fio em Fio</div><div class="je-type">Hub · Influ 01-05 (rodízio) · Feed + Story</div></div>
+        </div>
+      </div>
+      <div class="journey-stage">
+        <div class="journey-connector"></div>
+        <div class="journey-circle">Conversão</div>
+        <div class="journey-editorias">
+          <div class="journey-edcard"><div class="je-name">Livre, Leve, Solta</div><div class="je-type">Hero · 1x/semana</div></div>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="ssub" style="margin-top:50px;">Universo da Marca</h3>
+    <div class="universo-wrap">
+      <div class="universo-left">
+        <div class="universo-block"><h4>Parceiros</h4><p>Parceiros relacionados à saúde: dermatologista, tricologista e nutricionista capilar.</p></div>
+        <div class="universo-block"><h4>Anaera Saúde</h4><p>Quadro fixo de conteúdo com a tricologista Juliana Oriani — a autoridade científica dela se transfere pra marca.</p></div>
+        <div class="universo-block"><h4>Tom de voz</h4><p>Honesta · Didática · Acolhedora · Não urgente</p></div>
+      </div>
+      <div class="universo-center">
+        <div class="universo-circle-outer">
+          <div class="universo-circle-inner">
+            <div><div class="uc-label">Tema Central</div><div class="uc-text">Saúde e leveza no cuidado capilar</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="universo-right">
+        <div class="universo-block"><h4>Temas da Marca</h4><p>Saúde capilar · Ingredientes naturais · Rotina de beleza consciente · Skincare aplicado ao cabelo · Bem-estar · Autocuidado · Slow beauty · Ciência dos fios · Profissionais da saúde capilar · Formulação limpa · Leitura de rótulo · Beleza sem química pesada</p></div>
+        <div class="universo-block"><h4>Arquétipos</h4><p>Sábio + Cuidador</p></div>
+        <div class="universo-block"><h4>Pilares</h4><p>Livre · Leve · Solta · Saudável</p></div>
+      </div>
+    </div>
+
+    <h3 class="ssub" style="margin-top:50px;">Calendário do Mês — Flight 1</h3>
+    <div class="flight-box">
+      <div class="flight-title">Calendário Quinzenal — Anaera</div>
+      <div class="flight-theme">Tema Central: Cuidado Que Não Pesa</div>
+      <div class="flight-message">"Usa pouco. Sente muito."</div>
+      <div class="flight-stages">
+        <div class="flight-stage-seg" style="flex:1;">Descoberta</div>
+        <div class="flight-stage-seg" style="flex:2;">Consideração</div>
+        <div class="flight-stage-seg" style="flex:1;">Conversão</div>
+      </div>
+
+      <div class="flight-week-label">Semana 1 — 14 a 20/07</div>
+      <div class="flight-creatives">
+        <div class="flight-creative st-descoberta"><div class="fc-day">Ter · 14/07</div><div class="fc-title">Por que seu cabelo não pega hidratação (mesmo usando máscara toda semana)</div><div class="fc-ed">Cabelo em Pauta</div></div>
+        <div class="flight-creative st-descoberta"><div class="fc-day">Qua · 15/07 · Influenciadora</div><div class="fc-influ">Influ 01</div><div class="fc-piece"><span class="fc-tag">Feed</span><br>Testei o mito: cabelo se acostuma com o produto?</div><div class="fc-piece"><span class="fc-tag tag-story">Story</span><br>Derivação do feed + cupom INFLU01 (15% OFF)</div><div class="fc-ed">De Fio em Fio</div></div>
+        <div class="flight-creative st-consideracao"><div class="fc-day">Qui · 16/07 · Influenciadora</div><div class="fc-influ">Juliana Oriani <span class="fc-tag tag-selo">Selo Anaera Saúde</span></div><div class="fc-piece"><span class="fc-tag">Feed</span><br>A diferença entre hidratar, nutrir e reconstruir — e por que errar a ordem trava seu cabelo</div><div class="fc-piece"><span class="fc-tag tag-story">Story</span><br>Derivação do feed + cupom JULIANA15 (15% OFF)</div><div class="fc-ed">Anaera Saúde</div></div>
+        <div class="flight-creative st-consideracao"><div class="fc-day">Sex · 17/07 · Influenciadora</div><div class="fc-influ">Influ 02</div><div class="fc-piece"><span class="fc-tag">Feed</span><br>Troquei minha rotina de cabelo essa semana — é isso que senti de cara</div><div class="fc-piece"><span class="fc-tag tag-story">Story</span><br>Derivação do feed + cupom INFLU02 (15% OFF)</div><div class="fc-ed">De Fio em Fio</div></div>
+        <div class="flight-creative st-consideracao"><div class="fc-day">Sáb · 18/07 · Influenciadora</div><div class="fc-influ">Influ 03</div><div class="fc-piece"><span class="fc-tag">Feed</span><br>Reduzi pra 3 produtos na rotina — foi mais fácil do que eu esperava</div><div class="fc-piece"><span class="fc-tag tag-story">Story</span><br>Derivação do feed + cupom INFLU03 (15% OFF)</div><div class="fc-ed">De Fio em Fio</div></div>
+        <div class="flight-creative st-conversao"><div class="fc-day">Dom · 19/07</div><div class="fc-title">3 produtos substituindo os 10 que eu tinha no banheiro — o antes e depois da minha bancada</div><div class="fc-ed">Livre, Leve, Solta</div></div>
+        <div class="flight-creative st-conversao"><div class="fc-day">Seg · 20/07 · Influenciadora</div><div class="fc-influ">Influ 04</div><div class="fc-piece"><span class="fc-tag">Feed</span><br>Separei meu código de desconto pra quem quiser testar o kit que eu uso</div><div class="fc-piece"><span class="fc-tag tag-story">Story</span><br>Derivação do feed + cupom INFLU04 (15% OFF)</div><div class="fc-ed">De Fio em Fio</div></div>
+      </div>
+
+      <div class="flight-week-label">Semana 2 — 21 a 27/07</div>
+      <div class="flight-creatives">
+        <div class="flight-creative st-descoberta"><div class="fc-day">Ter · 21/07</div><div class="fc-title">Por que o cabelo fica áspero logo depois de lavar (mesmo com condicionador)</div><div class="fc-ed">Cabelo em Pauta</div></div>
+        <div class="flight-creative st-descoberta"><div class="fc-day">Qua · 22/07 · Influenciadora</div><div class="fc-influ">Influ 01</div><div class="fc-piece"><span class="fc-tag">Feed</span><br>O erro que eu cometia sem saber: usar demais achando que ia ajudar</div><div class="fc-piece"><span class="fc-tag tag-story">Story</span><br>Derivação do feed + cupom INFLU01 (15% OFF)</div><div class="fc-ed">De Fio em Fio</div></div>
+        <div class="flight-creative st-consideracao"><div class="fc-day">Qui · 23/07 · Influenciadora</div><div class="fc-influ">Juliana Oriani <span class="fc-tag tag-selo">Selo Anaera Saúde</span></div><div class="fc-piece"><span class="fc-tag">Feed</span><br>Por que trocar de shampoo logo após a química pode arruinar o resultado</div><div class="fc-piece"><span class="fc-tag tag-story">Story</span><br>Derivação do feed + cupom JULIANA15 (15% OFF)</div><div class="fc-ed">Anaera Saúde</div></div>
+        <div class="flight-creative st-consideracao"><div class="fc-day">Sex · 24/07 · Influenciadora</div><div class="fc-influ">Influ 02</div><div class="fc-piece"><span class="fc-tag">Feed</span><br>Descobri o que realmente tinha no produto que eu usava antes</div><div class="fc-piece"><span class="fc-tag tag-story">Story</span><br>Derivação do feed + cupom INFLU02 (15% OFF)</div><div class="fc-ed">De Fio em Fio</div></div>
+        <div class="flight-creative st-consideracao"><div class="fc-day">Sáb · 25/07 · Influenciadora</div><div class="fc-influ">Influ 03</div><div class="fc-piece"><span class="fc-tag">Feed</span><br>Uso menos da metade do que usava antes — e o resultado dura mais</div><div class="fc-piece"><span class="fc-tag tag-story">Story</span><br>Derivação do feed + cupom INFLU03 (15% OFF)</div><div class="fc-ed">De Fio em Fio</div></div>
+        <div class="flight-creative st-conversao"><div class="fc-day">Dom · 26/07</div><div class="fc-title">O que sobra quando você usa só o necessário</div><div class="fc-ed">Livre, Leve, Solta</div></div>
+        <div class="flight-creative st-conversao"><div class="fc-day">Seg · 27/07 · Influenciadora</div><div class="fc-influ">Influ 04</div><div class="fc-piece"><span class="fc-tag">Feed</span><br>Troquei pra rotina mais simples que já tive (cupom INFLU04, 15% OFF)</div><div class="fc-piece"><span class="fc-tag tag-story">Story</span><br>Derivação do feed + cupom INFLU04 (15% OFF)</div><div class="fc-ed">De Fio em Fio</div></div>
+      </div>
+
+      <div class="flight-legend">
+        <div class="fl-item"><div class="fl-swatch" style="background:var(--forest);"></div>Descoberta</div>
+        <div class="fl-item"><div class="fl-swatch" style="background:var(--gold);"></div>Consideração</div>
+        <div class="fl-item"><div class="fl-swatch" style="background:var(--coral);"></div>Conversão</div>
+        <div class="fl-item"><div class="fl-swatch" style="background:var(--cream);border:1px solid var(--gray1);"></div>Mensagem-chave</div>
+      </div>
+    </div>
+    <footer class="slidefoot">Fonte: framework Unbound Marketing (Rafael Kiso) aplicado à marca Anaera · Flight 1: 14/07 a 27/07/2026 · Tema "Cuidado que Não Pesa" — fala de rotina/quantidade de produto, não de histórico capilar, pra ser produzível por qualquer influenciadora · Descoberta = busca real · Consideração/Conversão = DNA da marca + concorrência transformada · ver Passo3_09 da metodologia</footer>
+  </div>
+
+</div>
+
+
 <script>
   function showTab(name){
-    ['marca','info','engrenagem','modelagem','oportunidades','growth'].forEach(function(n){
+    ['marca','info','engrenagem','modelagem','oportunidades','growth','conteudo'].forEach(function(n){
       document.getElementById('tab-'+n).classList.toggle('active', n===name);
       document.getElementById('btn-'+n).classList.toggle('active', n===name);
     });
