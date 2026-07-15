@@ -416,6 +416,31 @@
   .flight-legend .fl-item{ display:flex; align-items:center; gap:8px; }
   .flight-legend .fl-swatch{ width:14px; height:14px; flex-shrink:0; }
 
+  /* Plano de Produção 20/07-31/07 (PDF) */
+  .pdc-block{ margin:22px 0 40px; }
+  .pdc-questions{ list-style:none; padding:0; margin:0; max-width:640px; }
+  .pdc-questions li{ font-family:'Poppins',sans-serif; font-size:13px; color:#3d3d34; padding:11px 0 11px 24px; border-top:1px solid var(--gray1); position:relative; }
+  .pdc-questions li:first-child{ border-top:none; }
+  .pdc-questions li::before{ content:"?"; position:absolute; left:0; top:10px; color:var(--coral); font-weight:700; font-family:'Playfair Display',serif; }
+  .pdc-freeform{ background:var(--cream); border-left:3px solid var(--gold); padding:14px 20px; font-family:'Poppins',sans-serif; font-size:12.5px; color:#4a4a42; font-style:italic; max-width:640px; }
+
+  .concept-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:14px; }
+  .concept-card{ border:1px solid var(--gray1); background:#fff; padding:20px; display:flex; flex-direction:column; }
+  .concept-card .cc-top{ display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; }
+  .concept-card .cc-date{ font-family:'Poppins',sans-serif; font-size:9.5px; text-transform:uppercase; letter-spacing:0.6px; color:var(--gray2); font-weight:700; }
+  .concept-card .cc-code{ font-family:'Poppins',sans-serif; font-size:9px; color:#fff; background:var(--forest); padding:2px 7px; font-weight:700; }
+  .concept-card.no-produto .cc-code{ background:var(--coral); }
+  .concept-card .cc-frase{ font-family:'Playfair Display',serif; font-style:italic; font-size:16.5px; color:var(--ink); line-height:1.35; margin-bottom:16px; flex:1; }
+  .concept-card .cc-produto{ font-family:'Poppins',sans-serif; font-size:10px; font-weight:700; color:var(--forest); text-transform:uppercase; letter-spacing:0.5px; margin-bottom:6px; }
+  .concept-card .cc-direcao{ font-family:'Poppins',sans-serif; font-size:11px; color:#5a5a4d; line-height:1.55; padding-top:10px; border-top:1px solid var(--gray1); }
+
+  .produto3-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:14px; }
+  .produto3-card{ border:1px solid var(--ink); background:var(--forest); color:#fff; padding:24px 22px; }
+  .produto3-card .p3-date{ font-family:'Poppins',sans-serif; font-size:9.5px; text-transform:uppercase; letter-spacing:0.6px; color:var(--sage); font-weight:700; margin-bottom:12px; }
+  .produto3-card .p3-peca{ font-family:'Playfair Display',serif; font-size:19px; font-weight:700; margin-bottom:14px; line-height:1.3; }
+  .produto3-card .p3-arg{ font-family:'Poppins',sans-serif; font-size:11.5px; color:var(--cream); line-height:1.6; }
+  .pdc-note{ font-family:'Poppins',sans-serif; font-size:10.5px; color:var(--gray2); font-style:italic; margin-top:10px; }
+
   @media print{
     body{ background:#fff; }
     .tabbar{ display:none; }
@@ -1716,47 +1741,50 @@
       </div>
     </div>
 
-    <h3 class="ssub" style="margin-top:50px;">Calendário do Mês — Flight 1</h3>
-    <div class="flight-box">
-      <div class="flight-title">Calendário Quinzenal — Anaera</div>
-      <div class="flight-theme">Tema Central: Cuidado Que Não Pesa</div>
-      <div class="flight-message">"Usa pouco. Sente muito."</div>
-      <div class="flight-stages">
-        <div class="flight-stage-seg" style="flex:1;">Descoberta</div>
-        <div class="flight-stage-seg" style="flex:2;">Consideração</div>
-        <div class="flight-stage-seg" style="flex:1;">Conversão</div>
-      </div>
+    <h3 class="ssub" style="margin-top:50px;">Calendário Editorial — 20/07 a 31/07</h3>
 
-      <div class="flight-week-label">Semana 1 — 14 a 20/07</div>
-      <div class="flight-creatives">
-        <div class="flight-creative st-descoberta"><div class="fc-day">Ter · 14/07</div><div class="fc-title">Por que seu cabelo não pega hidratação (mesmo usando máscara toda semana)</div><div class="fc-ed">Cabelo em Pauta</div></div>
-        <div class="flight-creative st-descoberta"><div class="fc-day">Qua · 15/07 · Influenciadora</div><div class="fc-influ">Influ 01</div><div class="fc-piece"><span class="fc-tag">Feed</span><br>Testei o mito: cabelo se acostuma com o produto?</div><div class="fc-piece"><span class="fc-tag tag-story">Story</span><br>Derivação do feed + cupom INFLU01 (15% OFF)</div><div class="fc-ed">De Fio em Fio</div></div>
-        <div class="flight-creative st-consideracao"><div class="fc-day">Qui · 16/07 · Influenciadora</div><div class="fc-influ">Juliana Oriani <span class="fc-tag tag-selo">Selo Anaera Saúde</span></div><div class="fc-piece"><span class="fc-tag">Feed</span><br>A diferença entre hidratar, nutrir e reconstruir — e por que errar a ordem trava seu cabelo</div><div class="fc-piece"><span class="fc-tag tag-story">Story</span><br>Derivação do feed + cupom JULIANA15 (15% OFF)</div><div class="fc-ed">Anaera Saúde</div></div>
-        <div class="flight-creative st-consideracao"><div class="fc-day">Sex · 17/07 · Influenciadora</div><div class="fc-influ">Influ 02</div><div class="fc-piece"><span class="fc-tag">Feed</span><br>Troquei minha rotina de cabelo essa semana — é isso que senti de cara</div><div class="fc-piece"><span class="fc-tag tag-story">Story</span><br>Derivação do feed + cupom INFLU02 (15% OFF)</div><div class="fc-ed">De Fio em Fio</div></div>
-        <div class="flight-creative st-consideracao"><div class="fc-day">Sáb · 18/07 · Influenciadora</div><div class="fc-influ">Influ 03</div><div class="fc-piece"><span class="fc-tag">Feed</span><br>Reduzi pra 3 produtos na rotina — foi mais fácil do que eu esperava</div><div class="fc-piece"><span class="fc-tag tag-story">Story</span><br>Derivação do feed + cupom INFLU03 (15% OFF)</div><div class="fc-ed">De Fio em Fio</div></div>
-        <div class="flight-creative st-conversao"><div class="fc-day">Dom · 19/07</div><div class="fc-title">3 produtos substituindo os 10 que eu tinha no banheiro — o antes e depois da minha bancada</div><div class="fc-ed">Livre, Leve, Solta</div></div>
-        <div class="flight-creative st-conversao"><div class="fc-day">Seg · 20/07 · Influenciadora</div><div class="fc-influ">Influ 04</div><div class="fc-piece"><span class="fc-tag">Feed</span><br>Separei meu código de desconto pra quem quiser testar o kit que eu uso</div><div class="fc-piece"><span class="fc-tag tag-story">Story</span><br>Derivação do feed + cupom INFLU04 (15% OFF)</div><div class="fc-ed">De Fio em Fio</div></div>
-      </div>
+    <div class="pdc-block">
+      <h4 style="font-family:'Poppins',sans-serif;font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--forest);font-weight:700;margin-bottom:10px;">Descoberta <span style="color:var(--gray2);font-weight:500;text-transform:none;letter-spacing:0;">— escolher entre as opções</span></h4>
+      <ul class="pdc-questions">
+        <li>Que alimento fortalece os cabelos?</li>
+        <li>O que devo passar no cabelo antes de tomar sol?</li>
+        <li>Qual a sequência correta para lavar o cabelo?</li>
+        <li>Quais são as etapas do cronograma capilar?</li>
+      </ul>
+    </div>
 
-      <div class="flight-week-label">Semana 2 — 21 a 27/07</div>
-      <div class="flight-creatives">
-        <div class="flight-creative st-descoberta"><div class="fc-day">Ter · 21/07</div><div class="fc-title">Por que o cabelo fica áspero logo depois de lavar (mesmo com condicionador)</div><div class="fc-ed">Cabelo em Pauta</div></div>
-        <div class="flight-creative st-descoberta"><div class="fc-day">Qua · 22/07 · Influenciadora</div><div class="fc-influ">Influ 01</div><div class="fc-piece"><span class="fc-tag">Feed</span><br>O erro que eu cometia sem saber: usar demais achando que ia ajudar</div><div class="fc-piece"><span class="fc-tag tag-story">Story</span><br>Derivação do feed + cupom INFLU01 (15% OFF)</div><div class="fc-ed">De Fio em Fio</div></div>
-        <div class="flight-creative st-consideracao"><div class="fc-day">Qui · 23/07 · Influenciadora</div><div class="fc-influ">Juliana Oriani <span class="fc-tag tag-selo">Selo Anaera Saúde</span></div><div class="fc-piece"><span class="fc-tag">Feed</span><br>Por que trocar de shampoo logo após a química pode arruinar o resultado</div><div class="fc-piece"><span class="fc-tag tag-story">Story</span><br>Derivação do feed + cupom JULIANA15 (15% OFF)</div><div class="fc-ed">Anaera Saúde</div></div>
-        <div class="flight-creative st-consideracao"><div class="fc-day">Sex · 24/07 · Influenciadora</div><div class="fc-influ">Influ 02</div><div class="fc-piece"><span class="fc-tag">Feed</span><br>Descobri o que realmente tinha no produto que eu usava antes</div><div class="fc-piece"><span class="fc-tag tag-story">Story</span><br>Derivação do feed + cupom INFLU02 (15% OFF)</div><div class="fc-ed">De Fio em Fio</div></div>
-        <div class="flight-creative st-consideracao"><div class="fc-day">Sáb · 25/07 · Influenciadora</div><div class="fc-influ">Influ 03</div><div class="fc-piece"><span class="fc-tag">Feed</span><br>Uso menos da metade do que usava antes — e o resultado dura mais</div><div class="fc-piece"><span class="fc-tag tag-story">Story</span><br>Derivação do feed + cupom INFLU03 (15% OFF)</div><div class="fc-ed">De Fio em Fio</div></div>
-        <div class="flight-creative st-conversao"><div class="fc-day">Dom · 26/07</div><div class="fc-title">O que sobra quando você usa só o necessário</div><div class="fc-ed">Livre, Leve, Solta</div></div>
-        <div class="flight-creative st-conversao"><div class="fc-day">Seg · 27/07 · Influenciadora</div><div class="fc-influ">Influ 04</div><div class="fc-piece"><span class="fc-tag">Feed</span><br>Troquei pra rotina mais simples que já tive (cupom INFLU04, 15% OFF)</div><div class="fc-piece"><span class="fc-tag tag-story">Story</span><br>Derivação do feed + cupom INFLU04 (15% OFF)</div><div class="fc-ed">De Fio em Fio</div></div>
-      </div>
+    <div class="pdc-block">
+      <h4 style="font-family:'Poppins',sans-serif;font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--forest);font-weight:700;margin-bottom:10px;">Consideração / Conversão — Influenciadoras</h4>
+      <div class="pdc-freeform">"Livre para elas fazerem" — sem roteiro fixo; cada influenciadora usa o tema central com liberdade de formato.</div>
+    </div>
 
-      <div class="flight-legend">
-        <div class="fl-item"><div class="fl-swatch" style="background:var(--forest);"></div>Descoberta</div>
-        <div class="fl-item"><div class="fl-swatch" style="background:var(--gold);"></div>Consideração</div>
-        <div class="fl-item"><div class="fl-swatch" style="background:var(--coral);"></div>Conversão</div>
-        <div class="fl-item"><div class="fl-swatch" style="background:var(--cream);border:1px solid var(--gray1);"></div>Mensagem-chave</div>
+    <div class="pdc-block">
+      <h4 style="font-family:'Poppins',sans-serif;font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--forest);font-weight:700;margin-bottom:4px;">Posts Conceito</h4>
+      <p class="pdc-note" style="margin-bottom:0;">Conteúdo próprio (dono/editorial) — frase das Frases Associadas + direção de imagem, sem depoimento, sem influenciadora.</p>
+      <div class="concept-grid">
+        <div class="concept-card"><div class="cc-top"><span class="cc-date">Seg 20</span><span class="cc-code">C2</span></div><div class="cc-frase">"Usa pouco. Sente muito."</div><div class="cc-produto">Leave-in</div><div class="cc-direcao">Uma dose pequena na palma da mão. O frasco desfocado atrás. A mão ocupa o quadro — a dose é o assunto.</div></div>
+        <div class="concept-card"><div class="cc-top"><span class="cc-date">Ter 21</span><span class="cc-code">C4</span></div><div class="cc-frase">"O produto que você esquece que colocou."</div><div class="cc-produto">Condicionador</div><div class="cc-direcao">Frasco de lado, quase saindo do quadro, luz rasante. Ele está lá sem pedir atenção. Muito espaço vazio.</div></div>
+        <div class="concept-card"><div class="cc-top"><span class="cc-date">Qua 22</span><span class="cc-code">C7</span></div><div class="cc-frase">"Parou de domar. Começou a cuidar."</div><div class="cc-produto">Kit Ritmo (3)</div><div class="cc-direcao">Os três frascos em linha, espaçados. Sem aperto, sem pilha. A composição respira — o oposto de gaveta cheia.</div></div>
+        <div class="concept-card"><div class="cc-top"><span class="cc-date">Qui 23</span><span class="cc-code">C10</span></div><div class="cc-frase">"O fio que se move sem pedir licença."</div><div class="cc-produto">Leave-in</div><div class="cc-direcao">Névoa do spray suspensa no ar contra fundo creme. O movimento é o sujeito, não o frasco.</div></div>
+        <div class="concept-card"><div class="cc-top"><span class="cc-date">Sex 24</span><span class="cc-code">C13</span></div><div class="cc-frase">"A saúde que não some em duas semanas."</div><div class="cc-produto">Máscara</div><div class="cc-direcao">Textura do produto no pote aberto, macro. Densa, opaca, sem brilho artificial. Verdade, não glamour.</div></div>
+        <div class="concept-card no-produto"><div class="cc-top"><span class="cc-date">Seg 27</span><span class="cc-code">C21</span></div><div class="cc-frase">"Movimento que não foi fabricado."</div><div class="cc-produto">Nenhum — único post sem produto</div><div class="cc-direcao">Só textura — linho amassado, sombra de folha, ar. Território visual puro.</div></div>
+        <div class="concept-card"><div class="cc-top"><span class="cc-date">Ter 28</span><span class="cc-code">C23</span></div><div class="cc-frase">"O fio que não negocia com o produto."</div><div class="cc-produto">Shampoo</div><div class="cc-direcao">Frasco em pé, sozinho, centro, fundo sage liso. Frontal, sem drama. Sobriedade como argumento.</div></div>
+        <div class="concept-card"><div class="cc-top"><span class="cc-date">Qua 29</span><span class="cc-code">C26</span></div><div class="cc-frase">"Leve demais para lembrar. Presente demais para não sentir."</div><div class="cc-produto">Leave-in</div><div class="cc-direcao">Frasco meio dentro, meio fora do quadro. Presente e discreto ao mesmo tempo — a frase virando enquadramento.</div></div>
+        <div class="concept-card"><div class="cc-top"><span class="cc-date">Qui 30</span><span class="cc-code">C29</span></div><div class="cc-frase">"Saúde capilar não tem prazo de validade."</div><div class="cc-produto">Kit Essencial (2)</div><div class="cc-direcao">Dois frascos com sombra longa de fim de tarde. Luz de tempo passando. Nada de urgência.</div></div>
       </div>
     </div>
-    <footer class="slidefoot">Fonte: framework Unbound Marketing (Rafael Kiso) aplicado à marca Anaera · Flight 1: 14/07 a 27/07/2026 · Tema "Cuidado que Não Pesa" — fala de rotina/quantidade de produto, não de histórico capilar, pra ser produzível por qualquer influenciadora · Descoberta = busca real · Consideração/Conversão = DNA da marca + concorrência transformada · ver Passo3_09 da metodologia</footer>
+
+    <div class="pdc-block">
+      <h4 style="font-family:'Poppins',sans-serif;font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--forest);font-weight:700;margin-bottom:4px;">Os 3 de Produto</h4>
+      <p class="pdc-note" style="margin-bottom:0;">Posts de venda direta — kit, preço e argumento de compra.</p>
+      <div class="produto3-grid">
+        <div class="produto3-card"><div class="p3-date">Sáb 25 · C16</div><div class="p3-peca">Kit Ritmo — R$ 162</div><div class="p3-arg">Três produtos. O trabalho de dez. O kit-tese. É a Big Idea em SKU. Carrossel: o que cada um faz e por que não precisa de mais. Sem desconto no discurso — vende por lógica de rotina.</div></div>
+        <div class="produto3-card"><div class="p3-date">Dom 26 · C19</div><div class="p3-peca">Kit Plena — R$ 225</div><div class="p3-arg">Três diários. Um semanal. Explica por que a máscara existe e por que ela não é um quarto passo — resolve a tensão "rotina de 3 num kit de 4" antes que o público crítico note.</div></div>
+        <div class="produto3-card"><div class="p3-date">Sex 31 · C32 — fecha o flight</div><div class="p3-peca">Kit Ritmo</div><div class="p3-arg">Doze dias explicando. Aqui está. Fechamento da mensagem central: se cronograma… <em style="opacity:0.7;">(argumento cortado no documento original — completar antes da produção)</em></div></div>
+      </div>
+    </div>
+
+    <footer class="slidefoot">Fonte: plano de produção enviado por Gustavo (PDF) · Flight: 20/07 a 31/07/2026 · Descoberta = perguntas de busca real (a escolher) · Posts Conceito = Frases Associadas já aprovadas + direção de imagem própria · Influenciadoras livres em Consideração/Conversão · fecha com 3 posts de venda direta (kits)</footer>
   </div>
 
 </div>
